@@ -26,6 +26,7 @@ Satu video bisa memakai lebih dari satu jalur. Contoh: aset dari `ai-3d-generato
 | `ai-3d-generator` | Tripo, Rodin, ComfyUI | VRAM / harga kredit API | [jalur/ai-3d-generator.md](jalur/ai-3d-generator.md) |
 | `suara-tts` | Suara / TTS | VRAM | [jalur/suara-tts.md](jalur/suara-tts.md) |
 | `video-ai-comfyui` | Video AI generatif di ComfyUI (Wan 2.2, Qwen-Image-Edit) | GPU + VRAM, internet saat pasang | [jalur/video-ai-comfyui.md](jalur/video-ai-comfyui.md) |
+| `lora-karakter` | Latih LoRA karakter (ai-toolkit, Qwen-Image-Edit) | daya hitung GPU bf16, VRAM >= 48 GB | [jalur/lora-karakter.md](jalur/lora-karakter.md) |
 | (baru) | pekerjaan lain | ukur dulu | salin [jalur/_contoh-jalur-baru.md](jalur/_contoh-jalur-baru.md) |
 
 Jangan menerapkan aturan satu jalur ke jalur lain. Saringan Blender terlalu ketat untuk WebGL dan suara.
@@ -40,7 +41,7 @@ Setiap jalur berkas di atas masuk ke salah satu dari 5 tipe rendering. Video bar
 | 2 | Software Desktop 3D | Blender, Cinema 4D, Houdini | `blender-cycles` | CPU pengumpan + GPU |
 | 3 | Game Engine Real-Time | Unreal Engine 5, Unity | `game-engine-realtime` | GPU + VRAM, disk, internet (belum ada data) |
 | 4 | Web 3D Visual & Hibrida | Spline, After Effects | `web3d-hibrida` (Spline ekspor web: aturan `webgl-chrome`) | lisensi; After Effects tidak di GPU Linux sewaan |
-| 5 | AI 3D Asset & World Generator | ComfyUI, Tripo AI, Rodin | `video-ai-comfyui` (video AI di ComfyUI); `ai-3d-generator` (aset 3D, API per generasi) | GPU + VRAM, internet saat pasang; atau harga kredit API |
+| 5 | AI 3D Asset & World Generator | ComfyUI, Tripo AI, Rodin | `video-ai-comfyui` (video AI di ComfyUI); `lora-karakter` (latih LoRA tokoh); `ai-3d-generator` (aset 3D, API per generasi) | GPU + VRAM, internet saat pasang; atau harga kredit API |
 | - | Pendukung (bukan gambar) | TTS / suara | `suara-tts` | VRAM |
 
 
