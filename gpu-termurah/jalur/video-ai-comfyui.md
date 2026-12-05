@@ -44,16 +44,19 @@ Kondisi: template ComfyUI CUDA 12.8, tanpa network volume, disk pod 200 GB. Klip
 | RTX 3090 | Community | 0,22 | 24 GB / fp8 | 60 s | 91,6 s | 20,2 s | 51,4 s | 0,909 | **$0,0109 (Rp200)** | semua langkah jalan; EPYC 7663, unduh 107 MB/s, pasang 11,4 menit |
 | RTX 4080 SUPER | Community | 0,28 | 16 GB / Q4 | OOM | 72,5 s | 11,9 s | 35,8 s | 0,901 | **$0,0093 (Rp172)** tanpa gambar kunci | termurah untuk video; gambar kunci di GPU lain; pasang 12,7 menit |
 | RTX 5080 | Community | 0,39 | 16 GB / Q4 | OOM | 80,5 s | 13,6 s | 45,4 s | 0,892 | $0,0151 (Rp278) | lebih mahal dan lebih lambat dari 4080 SUPER |
+| RTX A4500 | Community | 0,19 | 20 GB / Q4 | 107 s | 142,5 s | 11,6 s | 71,3 s | 0,927 | $0,0133 (Rp245) | semua langkah jalan di 20 GB; PC rumahan i7-8700, 15,2 TFLOPS, unduh 77 MB/s, pasang 17,3 menit |
 | RTX 4090 | Community | 0,34 | 24 GB / fp8 | - | - | - | - | - | - | ditolak: unduh 25 MB/s (lolos cek GPU, 54 TFLOPS); terbuang $0,005 |
 | RTX 4070 Ti | Community | 0,19 | 12 GB / Q3 | - | - | - | - | - | - | ditolak: unduh 44 MB/s; terbuang $0,0015 |
 | RTX 4000 Ada | Community | - | 20 GB | - | - | - | - | - | - | stok habis saat uji |
 | RTX A5000 | Community | - | 24 GB | - | - | - | - | - | - | stok habis saat uji |
+| RTX A4000, 3080 Ti, 3080, 3070 | Community | <= 0,20 | 10-16 GB | - | - | - | - | - | - | stok habis saat uji (6 Des 2026, ±02.13 WIB) |
 | A40 | Secure | - | 48 GB / fp8 | - | 193 s | - | - | - | - | uji M5 sebelumnya, hanya draft |
 
 Kesimpulan sementara:
 
 - Video: RTX 4080 SUPER Community (Q4) paling murah per klip. Kualitas identitas setara fp8 (0,901 vs 0,909).
-- Gambar kunci: butuh >= 24 GB. RTX 3090 Community paling murah yang menjalankan semua langkah.
+- Gambar kunci: butuh >= 20 GB. RTX 3090 Community paling murah yang menjalankan semua langkah. RTX A4500 (20 GB, $0,19) juga jalan, tapi lebih lambat.
+- Di bawah $0,20: hanya RTX A4500 yang dapat dan lolos. Hasilnya $0,0133/klip, lebih mahal dari 4080 SUPER karena lambat.
 - Harga per jam lebih mahal belum tentu lebih cepat: RTX 5080 kalah dari 4080 SUPER di semua langkah.
 - Host murah yang paling sering merugikan di jalur ini: **internet lambat**, bukan CPU. Cek unduh sebelum unduh model.
 
