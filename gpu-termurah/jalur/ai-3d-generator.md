@@ -1,6 +1,6 @@
 # Jalur: `ai-3d-generator`
 
-Jenis: **AI 3D Asset & World Generator** (Tripo AI, Rodin, ComfyUI, dan model video/gambar AI).
+Tipe rendering: **Jalur 5, AI 3D Asset & World Generator** (Tripo AI, Rodin, ComfyUI). Untuk video AI di ComfyUI (Wan 2.2, Qwen-Image-Edit) pakai jalur `video-ai-comfyui`; berkas ini untuk aset 3D dan layanan API per generasi.
 
 ## Ciri pekerjaan
 

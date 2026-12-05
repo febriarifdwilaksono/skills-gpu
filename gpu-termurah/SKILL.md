@@ -13,16 +13,7 @@ Rumus: `biaya per video = harga_per_jam / 60 * menit_per_video`. Laju minimum ho
 
 Tiap kebutuhan render punya jalur sendiri: ciri, saringan khusus, dan data riset. Baca `SKILL.md` ini (aturan umum), lalu berkas jalurnya.
 
-Jenis rendering (5 keluarga) dan jalurnya:
-
-| Jenis rendering | Contoh alat | Jalur |
-|---|---|---|
-| Kode & Browser | Three.js, WebGL, GLSL | `webgl-chrome` |
-| Software Desktop 3D | Blender, Cinema 4D, Houdini | `blender-cycles` (C4D/Houdini: salin contoh, ada lisensi) |
-| Game Engine Real-Time | Unreal Engine 5, Unity | `game-engine-realtime` |
-| Web 3D Visual & Hibrida | Spline, After Effects | `web3d-hibrida` |
-| AI 3D Asset & World Generator | Tripo AI, Rodin, ComfyUI | `ai-3d-generator` |
-| (bukan visual) | suara / TTS | `suara-tts` |
+Tipe rendering (5 jalur besar): lihat bagian 1a.
 
 Satu video bisa memakai lebih dari satu jalur. Contoh: aset dari `ai-3d-generator`, dirender di `blender-cycles`, suara dari `suara-tts`. Hitung biaya per video dari semua jalur yang dipakai.
 
@@ -34,9 +25,24 @@ Satu video bisa memakai lebih dari satu jalur. Contoh: aset dari `ai-3d-generato
 | `web3d-hibrida` | Spline, After Effects | lisensi; sering tidak di GPU sewaan | [jalur/web3d-hibrida.md](jalur/web3d-hibrida.md) |
 | `ai-3d-generator` | Tripo, Rodin, ComfyUI | VRAM / harga kredit API | [jalur/ai-3d-generator.md](jalur/ai-3d-generator.md) |
 | `suara-tts` | Suara / TTS | VRAM | [jalur/suara-tts.md](jalur/suara-tts.md) |
+| `video-ai-comfyui` | Video AI generatif di ComfyUI (Wan 2.2, Qwen-Image-Edit) | GPU + VRAM, internet saat pasang | [jalur/video-ai-comfyui.md](jalur/video-ai-comfyui.md) |
 | (baru) | pekerjaan lain | ukur dulu | salin [jalur/_contoh-jalur-baru.md](jalur/_contoh-jalur-baru.md) |
 
 Jangan menerapkan aturan satu jalur ke jalur lain. Saringan Blender terlalu ketat untuk WebGL dan suara.
+
+## 1a. Tipe rendering (5 jalur besar)
+
+Setiap jalur berkas di atas masuk ke salah satu dari 5 tipe rendering. Video baru: tentukan tipenya dulu, lalu pakai berkas jalurnya. Belum ada berkas = buat dari `jalur/_contoh-jalur-baru.md`. (Ditambahkan Studio Animasi AI, 6 Des 2026, atas permintaan pemilik.)
+
+| No | Tipe rendering | Contoh alat | Berkas jalur | Penentu biaya utama |
+|---|---|---|---|---|
+| 1 | Kode & Browser | Three.js, WebGL, GLSL | `webgl-chrome` | GPU apa saja, pastikan bukan SwiftShader |
+| 2 | Software Desktop 3D | Blender, Cinema 4D, Houdini | `blender-cycles` | CPU pengumpan + GPU |
+| 3 | Game Engine Real-Time | Unreal Engine 5, Unity | `game-engine-realtime` | GPU + VRAM, disk, internet (belum ada data) |
+| 4 | Web 3D Visual & Hibrida | Spline, After Effects | `web3d-hibrida` (Spline ekspor web: aturan `webgl-chrome`) | lisensi; After Effects tidak di GPU Linux sewaan |
+| 5 | AI 3D Asset & World Generator | ComfyUI, Tripo AI, Rodin | `video-ai-comfyui` (video AI di ComfyUI); `ai-3d-generator` (aset 3D, API per generasi) | GPU + VRAM, internet saat pasang; atau harga kredit API |
+| - | Pendukung (bukan gambar) | TTS / suara | `suara-tts` | VRAM |
+
 
 ## 2. Urutan memilih GPU
 
