@@ -11,7 +11,7 @@ Skill bersama untuk memilih GPU cloud (RunPod Community/Secure) dengan **biaya p
 Claude Code (semua project di komputer ini):
 
 ```powershell
-git clone https://github.com/<pemilik>/skills-gpu D:\Plugin\skills-gpu
+git clone https://github.com/febriarifdwilaksono/skills-gpu D:\Plugin\skills-gpu
 New-Item -ItemType Junction -Path "$env:USERPROFILE\.claude\skills\gpu-termurah" -Target "D:\Plugin\skills-gpu\gpu-termurah"
 ```
 
