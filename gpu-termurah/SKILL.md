@@ -18,9 +18,24 @@ Tiap kebutuhan render punya jalur sendiri: ciri, saringan khusus, dan data riset
 | `blender-cycles` | 3D Blender (Cycles) | CPU pengumpan + GPU | [jalur/blender-cycles.md](jalur/blender-cycles.md) |
 | `webgl-chrome` | 3D WebGL lewat Chrome headless | GPU apa saja | [jalur/webgl-chrome.md](jalur/webgl-chrome.md) |
 | `suara-tts` | Suara / TTS | VRAM | [jalur/suara-tts.md](jalur/suara-tts.md) |
+| `video-ai-comfyui` | Video AI generatif di ComfyUI (Wan 2.2, Qwen-Image-Edit) | GPU + VRAM, internet saat pasang | [jalur/video-ai-comfyui.md](jalur/video-ai-comfyui.md) |
 | (baru) | pekerjaan lain | ukur dulu | salin [jalur/_contoh-jalur-baru.md](jalur/_contoh-jalur-baru.md) |
 
 Jangan menerapkan aturan satu jalur ke jalur lain. Saringan Blender terlalu ketat untuk WebGL dan suara.
+
+## 1a. Tipe rendering (5 jalur besar)
+
+Setiap jalur berkas di atas masuk ke salah satu dari 5 tipe rendering. Video baru: tentukan tipenya dulu, lalu pakai berkas jalurnya. Belum ada berkas = buat dari `jalur/_contoh-jalur-baru.md`. (Ditambahkan Studio Animasi AI, 6 Des 2026, atas permintaan pemilik.)
+
+| No | Tipe rendering | Contoh alat | Berkas jalur | Penentu biaya utama |
+|---|---|---|---|---|
+| 1 | Kode & Browser | Three.js, WebGL, GLSL | `webgl-chrome` | GPU apa saja, pastikan bukan SwiftShader |
+| 2 | Software Desktop 3D | Blender, Cinema 4D, Houdini | `blender-cycles` | CPU pengumpan + GPU |
+| 3 | Game Engine Real-Time | Unreal Engine 5, Unity | belum ada | ukur dulu |
+| 4 | Web 3D Visual & Hibrida | Spline, After Effects | belum ada (Spline ekspor web: coba aturan `webgl-chrome`) | ukur dulu |
+| 5 | AI 3D Asset & World Generator | ComfyUI, Tripo AI, Rodin | `video-ai-comfyui` | GPU + VRAM, internet saat pasang |
+| - | Pendukung (bukan gambar) | TTS / suara | `suara-tts` | VRAM |
+
 
 ## 2. Urutan memilih GPU
 
