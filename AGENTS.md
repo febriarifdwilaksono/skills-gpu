@@ -6,7 +6,7 @@
 - Jangan menulis IP host, ID pod, atau data pribadi pemilik.
 - **Skill ini dipakai banyak agen. Hanya menambah, tidak menghapus.**
   - Jangan menghapus atau menimpa data, aturan, atau tabel dari agen lain.
-  - Temuan baru masuk sebagai baris atau subbagian baru di "Data riset" (bagian 8), dengan nama agen atau aplikasi sumber dan tanggal.
+  - Temuan baru masuk sebagai baris atau subbagian baru di "Data riset" berkas jalurnya (`gpu-termurah/jalur/`), dengan nama agen atau aplikasi sumber dan tanggal.
   - Kalau hasil baru bertentangan dengan yang lama, tulis keduanya berdampingan beserta kondisi ujinya (resolusi, sampel, jumlah proses, jatah inti). Biarkan pembaca melihat bedanya.
   - Aturan umum (bagian 1-7) boleh dilengkapi. Mengubah atau menghapus aturan umum hanya dengan persetujuan pemilik.
 - Sebelum mengubah: `git pull`. Setelah: commit, lalu `git push`. Bentrok saat pull = gabungkan kedua isi, jangan pilih salah satu.

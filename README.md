@@ -4,7 +4,8 @@ Skill bersama untuk memilih GPU cloud (RunPod Community/Secure) dengan **biaya p
 
 ## Isi
 
-- `gpu-termurah/SKILL.md`: cara memilih GPU, menyaring host, render, dan melaporkan biaya.
+- `gpu-termurah/SKILL.md`: aturan umum (memilih GPU, menyaring host, render, laporan biaya).
+- `gpu-termurah/jalur/`: satu berkas per kebutuhan render (`blender-cycles`, `webgl-chrome`, `suara-tts`, dan `_contoh-jalur-baru.md` untuk jalur baru).
 
 ## Pasang
 
