@@ -13,10 +13,26 @@ Rumus: `biaya per video = harga_per_jam / 60 * menit_per_video`. Laju minimum ho
 
 Tiap kebutuhan render punya jalur sendiri: ciri, saringan khusus, dan data riset. Baca `SKILL.md` ini (aturan umum), lalu berkas jalurnya.
 
+Jenis rendering (5 keluarga) dan jalurnya:
+
+| Jenis rendering | Contoh alat | Jalur |
+|---|---|---|
+| Kode & Browser | Three.js, WebGL, GLSL | `webgl-chrome` |
+| Software Desktop 3D | Blender, Cinema 4D, Houdini | `blender-cycles` (C4D/Houdini: salin contoh, ada lisensi) |
+| Game Engine Real-Time | Unreal Engine 5, Unity | `game-engine-realtime` |
+| Web 3D Visual & Hibrida | Spline, After Effects | `web3d-hibrida` |
+| AI 3D Asset & World Generator | Tripo AI, Rodin, ComfyUI | `ai-3d-generator` |
+| (bukan visual) | suara / TTS | `suara-tts` |
+
+Satu video bisa memakai lebih dari satu jalur. Contoh: aset dari `ai-3d-generator`, dirender di `blender-cycles`, suara dari `suara-tts`. Hitung biaya per video dari semua jalur yang dipakai.
+
 | Jalur | Pekerjaan | Penentu kecepatan | Berkas |
 |---|---|---|---|
 | `blender-cycles` | 3D Blender (Cycles) | CPU pengumpan + GPU | [jalur/blender-cycles.md](jalur/blender-cycles.md) |
 | `webgl-chrome` | 3D WebGL lewat Chrome headless | GPU apa saja | [jalur/webgl-chrome.md](jalur/webgl-chrome.md) |
+| `game-engine-realtime` | Unreal Engine 5, Unity | GPU + VRAM, disk, internet | [jalur/game-engine-realtime.md](jalur/game-engine-realtime.md) |
+| `web3d-hibrida` | Spline, After Effects | lisensi; sering tidak di GPU sewaan | [jalur/web3d-hibrida.md](jalur/web3d-hibrida.md) |
+| `ai-3d-generator` | Tripo, Rodin, ComfyUI | VRAM / harga kredit API | [jalur/ai-3d-generator.md](jalur/ai-3d-generator.md) |
 | `suara-tts` | Suara / TTS | VRAM | [jalur/suara-tts.md](jalur/suara-tts.md) |
 | (baru) | pekerjaan lain | ukur dulu | salin [jalur/_contoh-jalur-baru.md](jalur/_contoh-jalur-baru.md) |
 
