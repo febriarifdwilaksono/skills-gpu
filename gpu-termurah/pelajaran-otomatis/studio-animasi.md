@@ -35,3 +35,9 @@ Ditulis otomatis tiap sesi GPU selesai (`core/skills_gpu.py` di Studio Animasi A
 - Pasang model sampai siap: 7.5 menit.
 - `keyframe_qwen_edit_lora`: hangat 7.0 s (n=57), dingin 56.0 s
 - Biaya sesi $1.873, alasan berhenti: uji banding.
+
+## Latih LoRA Qwen-Image-Edit-2511 bf16 di RunPod Secure RTX PRO 6000 (6 Des 2026)
+- ai-toolkit, bf16 tanpa kuantisasi, rank 32, resolusi 768+1024, 27 gambar + kontrol: **4,75-6,5 detik/langkah** (bukan ±1 dtk seperti perkiraan dari benchmark inferensi). 2.500 langkah = ±4 jam = ±$11 di $2,69/jam.
+- Persiapan sebelum langkah pertama (unduh model bf16 ±58 GB ke /workspace disk jaringan + cache latent/teks): **32 menit**.
+- Variasi baju dataset dengan Qwen edit: hanya 4 dari 22 foto lolos cek wajah (DINOv2 >= 0,85); close-up paling sering gagal.
+- Pelajaran: perkiraan biaya latih LoRA harus dari s/langkah terukur, bukan dari faktor GPU render. Pengaman proyeksi biaya di langkah 15 menghentikan sesi di $1,87.
