@@ -136,3 +136,5 @@ Ditambahkan atas perintah pemilik, 6 Des 2026: "setiap kesalahan dan pembelajara
 - Sesudah tiap batch, uji, atau kejadian: tulis kejadian baru di pelajaran.md bagian 4 (penyebab, biaya terbuang, pencegahan, status).
 - Catatan otomatis YT-Motion: `data/gpu-pelajaran/kejadian.jsonl` dan menu GPU Cloud panel "Kesalahan & pelajaran".
 - Hanya menambah. Pelajaran lama yang tidak tepat lagi diberi status `diganti`, tidak dihapus.
+- **Tarik dulu, baru kirim:** `git pull --rebase` sebelum mengubah, push ditolak = tarik lagi lalu push lagi, tanpa `--force` (aturan lengkap di `AGENTS.md`). Hasil agen lain tidak boleh hilang.
+- Pencatatan otomatis tanpa pemilik: tiap sumber menulis berkasnya sendiri di [pelajaran-otomatis/](pelajaran-otomatis/). Larangan otomatis (GPU yang gagal berulang tanpa hasil) ada di sana; baca semua berkas di folder itu sebelum memilih GPU.

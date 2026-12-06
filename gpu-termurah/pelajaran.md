@@ -71,3 +71,11 @@ Catatan lain di YT-Motion yang ikut dibaca: `data/teknik3d/bench/riwayat_pod.jso
 3. **Mesin yatim.** Selalu periksa daftar mesin sesudah batch atau uji yang dihentikan.
 4. **Membayar kecepatan yang tidak terpakai.** Tiap jalur punya plafon (WebGL kelas RTX 3070, Blender dibatasi CPU).
 5. **Perkiraan dari angka uji.** Ganti dengan angka nyata (median beberapa batch terakhir) begitu ada.
+## 6. Pencatatan otomatis dan aturan kirim
+
+Pemilik, 6 Des 2026: "semua nya wajib di tambahkan otomatis saat ada pembelajaran dan kesalahan serta larangannya, tanpa perlu gw update" dan "wajib download update agen dulu baru upload update an supaya tidak hilang data agen lainnya".
+
+- Aplikasi YT-Motion menulis sendiri ke `pelajaran-otomatis/yt-motion.md` dua menit sesudah tiap mesin GPU dihapus (dan saat aplikasi menyala): larangan, kesalahan dan biaya terbuang, biaya per video nyata. Tanpa pemilik memperbarui.
+- Urutan kirim otomatis: periksa klon (berkas lain sedang diubah atau sedang rebase = lewati putaran) -> `git pull --rebase` -> tulis berkas sendiri -> commit berkas itu saja -> `git push`; ditolak = tarik lagi lalu kirim lagi (3 kali). Tidak pernah `--force`, reset, atau stash. Gagal 3 kali berturut-turut = peringatan di dashboard.
+- Larangan otomatis: GPU yang gagal 2 kali atau lebih di jalur dan penyedia yang sama tanpa pernah menghasilkan video.
+- Agen lain yang mencatat otomatis: buat berkas sendiri di folder yang sama dengan pola yang sama. Agen yang menulis tangan: tetap di bagian 4 berkas ini, dengan aturan tarik dulu baru kirim.

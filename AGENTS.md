@@ -11,3 +11,9 @@
   - Aturan umum (bagian 1-7) boleh dilengkapi. Mengubah atau menghapus aturan umum hanya dengan persetujuan pemilik.
 - Sebelum mengubah: `git pull`. Setelah: commit, lalu `git push`. Bentrok saat pull = gabungkan kedua isi, jangan pilih salah satu.
 - **Wajib mencatat kesalahan dan pelajaran** di `gpu-termurah/pelajaran.md` sesudah tiap batch, uji, atau kejadian (pemilik 6 Des 2026). Tujuannya HPP per video makin kecil.
+- **Wajib tarik (download) dulu, baru kirim (upload)** (pemilik 6 Des 2026). Banyak agen dan aplikasi memperbarui repo ini otomatis; kirim tanpa menarik dulu bisa menghilangkan hasil agen lain.
+  1. `git pull --rebase` sebelum mengubah apa pun.
+  2. Ubah, lalu commit hanya berkas yang kamu ubah.
+  3. `git push`. Ditolak (agen lain kirim duluan) = `git pull --rebase` lagi, lalu `git push` lagi. Jangan pernah `git push --force`, `git reset --hard`, atau menimpa berkas dengan salinan lama.
+  4. Bentrok saat rebase = gabungkan kedua isi (tambahkan barismu di samping baris agen lain). Tidak bisa digabung = `git rebase --abort`, simpan perubahanmu, laporkan ke pemilik.
+- Pencatat otomatis (aplikasi atau agen yang menulis tanpa manusia) menulis **berkasnya sendiri** di `gpu-termurah/pelajaran-otomatis/<nama-sumber>.md`, tidak menyunting berkas sumber lain.
