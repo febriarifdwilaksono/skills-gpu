@@ -9,3 +9,15 @@ Ditulis otomatis tiap sesi GPU selesai (`core/skills_gpu.py` di Studio Animasi A
 - Pasang model sampai siap: 28.2 menit.
 - **Kesalahan:** galat_studio: model sudah terpasang (±28 menit, unduhan host turun dari 84 ke ±25 MB/s), lalu restart ComfyUI gagal: endpoint reboot Vast salah (PUT /instances/{id}/reboot/ = 404; yang benar PUT /instances/reboot/{id}/). Mesin dihapus tanpa hasil, terbuang ±$0,29 (GPU $0,13 + unduhan)
 - Biaya sesi $0.127, alasan berhenti: uji banding.
+
+<!-- jalur: video-ai-comfyui -->
+## 2026-12-06 09:46 WIB · RTX PRO 4500 · Vast.ai · $0.417/jam · Switzerland, CH
+
+- Host: NVIDIA RTX PRO 4500 Blackwell, VRAM 32 GB, RAM 120.4 GB, 31.0 TFLOPS fp32 terukur, unduh 334 MB/s, CUDA .
+- Pasang model sampai siap: 10.7 menit.
+- `keyframe_qwen_edit_lora`: dingin 35.0 s
+- `rife_interp`: dingin 10.0 s
+- `upscale_esrgan`: dingin 29.0 s
+- `wan22_flf2v_draft`: hangat 29.0 s (n=1), dingin 41.0 s
+- Pembelajaran: RTX PRO 4500 = 0.39x kecepatan RTX 3090 (1 job hangat), ±251 detik/klip, HPP GPU $0.0291/klip (tanpa biaya pasang).
+- Biaya sesi $0.111, alasan berhenti: uji banding.
