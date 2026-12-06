@@ -27,3 +27,11 @@ Ditulis otomatis tiap sesi GPU selesai (`core/skills_gpu.py` di Studio Animasi A
 
 - "Pasang 10.7 menit" salah: yang benar 6,0 menit. Angka 10,7 tercatat dua kali karena restart ComfyUI percobaan pertama gagal (venv tidak aktif di shell SSH: "nohup: failed to run"), dicoba ulang 4,7 menit kemudian. Sudah diperbaiki: pasang dicatat sekali per mesin.
 - "0.39x kecepatan RTX 3090, ±251 detik/klip" salah: rumus lama menskalakan semua dari satu job draft hangat. Klip nyata 69,6 dtk (draft 29 + RIFE 8,5 + upscale 24,6 + keyframe 29,8/4), 1,4x lebih cepat dari 3090. Rumus baru: `../vastai.md` bagian 8g.
+
+<!-- jalur: lora-karakter -->
+## 2026-12-06 11:57 WIB · RTX PRO 6000 (secure) · RunPod · $2.690/jam
+
+- Host: NVIDIA RTX PRO 6000 Blackwell Server Edition, VRAM 96 GB, RAM 116.4 GB, 72.4 TFLOPS fp32 terukur, unduh 103 MB/s, CUDA 13.2.
+- Pasang model sampai siap: 7.5 menit.
+- `keyframe_qwen_edit_lora`: hangat 7.0 s (n=57), dingin 56.0 s
+- Biaya sesi $1.873, alasan berhenti: uji banding.
