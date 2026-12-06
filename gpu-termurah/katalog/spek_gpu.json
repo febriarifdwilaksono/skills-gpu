@@ -587,7 +587,16 @@
    "nvlink": null,
    "rilis": 2025,
    "kelas": "data center",
-   "cek": "nvidia.com server edition (24064 cores, 96GB 512-bit, 1597 GB/s) + nvidia-smi mesin sewa (boost 2430 MHz, 600 W) 6 Des 2026"
+   "cek": "nvidia.com server edition (24064 cores, 96GB 512-bit, 1597 GB/s) + nvidia-smi mesin sewa (boost 2430 MHz, 600 W) 6 Des 2026",
+   "terukur": {
+    "tanggal": "2026-12-06",
+    "vram_mib": "97887",
+    "clock_sm_maks_mhz": "2430",
+    "clock_mem_maks_mhz": "12481",
+    "daya_w": "600.00",
+    "pcie": "5 x16",
+    "compute_cap": "12.0"
+   }
   },
   "V100 SXM2 16GB": {
    "arsitektur": "Volta",

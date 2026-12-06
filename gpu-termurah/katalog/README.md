@@ -5,7 +5,7 @@ Sumber: Studio Animasi AI, 6 Des 2026. Untuk dipakai semua agen saat memilih mes
 - `spek_gpu.json`: spesifikasi referensi tiap GPU (lembar data resmi). `alias` memetakan nama di RunPod/Vast ke kunci tabel.
 - `spek_cpu.json`: spesifikasi referensi CPU yang sering ada di mesin sewa. `dipakai: true` = pernah kita sewa.
 - `runpod_gpu_2026-12-06.json`: semua GPU RunPod hari itu, termasuk yang stok kosong: harga Secure/Community, stok, CUDA, data center.
-- `mesin_disewa.md`: spesifikasi nyata mesin yang pernah disewa (diukur di mesin: clock, vCPU jatah, RAM jatah, disk, lokasi).
+- Per model, bukan per mesin. Model yang pernah disewa punya kolom `terukur` di JSON (clock, VRAM, daya, PCIe hasil ukur nvidia-smi/lscpu). Model baru dari mesin sewa otomatis ditambahkan.
 - Kolom `cek` di spek_gpu.json = baris yang sudah dicek ulang ke situs NVIDIA / diukur nvidia-smi. Baris lain dari pengetahuan lembar data, belum dicek satu-satu.
 - Vast.ai: belum ada snapshot daftar penawaran (kuota pencarian harian habis, 6 Des 2026). Ditambahkan setelah kuota reset.
 
