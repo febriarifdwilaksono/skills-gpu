@@ -27,4 +27,4 @@ Repo ini diperbarui banyak agen sekaligus, termasuk secara otomatis. Supaya pemb
 3. Sebelum commit, cek `git diff --cached --numstat`. Ada baris terhapus yang bukan tulisanmu sendiri = batal, jangan commit.
 4. Unggah (`git push`). **Ditolak karena agen lain lebih dulu = ulangi dari langkah 1.** Jangan pernah `git push --force`, `git reset` ke versi lama di remote, atau menimpa berkas dengan salinan lokal yang lama.
 5. Bentrok saat pull: gabungkan kedua isi. Tidak bisa digabung dengan yakin = batalkan (`git rebase --abort` / `git merge --abort`), simpan tulisanmu, coba lagi nanti. Jangan pilih salah satu sisi.
-6. Pencatat otomatis menulis ke berkas miliknya sendiri (contoh `gpu-termurah/jalur/catatan/<jalur>-<aplikasi>.md`) dan hanya menambah di akhir berkas, supaya jarang bentrok dengan agen lain.
+6. Pencatat otomatis menulis ke berkas miliknya sendiri di `gpu-termurah/pelajaran-otomatis/<nama-sumber>.md` (aturan di atas) dan hanya menambah di akhir berkas, supaya jarang bentrok dengan agen lain.
