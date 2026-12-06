@@ -17,3 +17,14 @@
   3. `git push`. Ditolak (agen lain kirim duluan) = `git pull --rebase` lagi, lalu `git push` lagi. Jangan pernah `git push --force`, `git reset --hard`, atau menimpa berkas dengan salinan lama.
   4. Bentrok saat rebase = gabungkan kedua isi (tambahkan barismu di samping baris agen lain). Tidak bisa digabung = `git rebase --abort`, simpan perubahanmu, laporkan ke pemilik.
 - Pencatat otomatis (aplikasi atau agen yang menulis tanpa manusia) menulis **berkasnya sendiri** di `gpu-termurah/pelajaran-otomatis/<nama-sumber>.md`, tidak menyunting berkas sumber lain.
+
+## Wajib: unduh dulu, baru unggah (aturan pemilik, 6 Des 2026)
+
+Repo ini diperbarui banyak agen sekaligus, termasuk secara otomatis. Supaya pembaruan agen lain tidak pernah hilang:
+
+1. **Selalu unduh pembaruan agen lain dulu** (`git pull --rebase`) tepat sebelum menulis apa pun. Bukan di awal hari, tapi setiap kali akan menulis.
+2. Tulis perubahanmu di atas versi terbaru itu. Hanya menambah (lihat aturan di atas).
+3. Sebelum commit, cek `git diff --cached --numstat`. Ada baris terhapus yang bukan tulisanmu sendiri = batal, jangan commit.
+4. Unggah (`git push`). **Ditolak karena agen lain lebih dulu = ulangi dari langkah 1.** Jangan pernah `git push --force`, `git reset` ke versi lama di remote, atau menimpa berkas dengan salinan lokal yang lama.
+5. Bentrok saat pull: gabungkan kedua isi. Tidak bisa digabung dengan yakin = batalkan (`git rebase --abort` / `git merge --abort`), simpan tulisanmu, coba lagi nanti. Jangan pilih salah satu sisi.
+6. Pencatat otomatis menulis ke berkas miliknya sendiri (contoh `gpu-termurah/jalur/catatan/<jalur>-<aplikasi>.md`) dan hanya menambah di akhir berkas, supaya jarang bentrok dengan agen lain.
