@@ -63,6 +63,7 @@ Catatan lain di YT-Motion yang ikut dibaca: `data/teknik3d/bench/riwayat_pod.jso
 | 6 Des 2026 | YT-Motion, Vast.ai | semua | filter harga per jam ketat membuang mesin yang lebih murah per klip | tidak terukur | filter dipakai sebagai alat memilih | filter hanya untuk keselamatan (VRAM, CUDA, verified, negara); rumus per video yang memilih; hitung alasan gugur | berlaku |
 | 6 Des 2026 | YT-Motion, Vast.ai | semua | host tidak terverifikasi berisiko gagal | - | host perorangan beragam | host terverifikasi wajib, tidak bisa dimatikan | berlaku |
 | 6 Des 2026 | YT-Motion | semua | belum ada catatan otomatis per mesin gagal di suara dan WebGL | tidak terukur | biaya terbuang tidak terlihat per alasan | catat setiap mesin yang dihapus (`data/gpu-pelajaran/kejadian.jsonl`) dan tampilkan kebocoran terbesar | berlaku |
+| 6 Des 2026 | YT-Motion, klon skills-gpu | semua | kiriman pelajaran otomatis pertama gagal: `git pull` "Cannot rebase onto multiple branches" | 0 (tertunda) | proses lain menjalankan `git fetch` di klon yang sama pada saat bersamaan, FETCH_HEAD rusak | pencatat otomatis menarik dengan `git fetch origin <cabang>` lalu `git rebase origin/<cabang>` (bukan `git pull`), coba ulang sekali; commit lokal yang belum terkirim dikirim putaran berikutnya; jangan menjalankan fetch berulang di klon yang dipakai pencatat | berlaku |
 
 ## 5. Pola kebocoran HPP (ringkasan untuk dibaca cepat)
 
