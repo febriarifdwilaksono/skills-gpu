@@ -138,3 +138,13 @@ Ditambahkan atas perintah pemilik, 6 Des 2026: "setiap kesalahan dan pembelajara
 - Hanya menambah. Pelajaran lama yang tidak tepat lagi diberi status `diganti`, tidak dihapus.
 - **Tarik dulu, baru kirim:** `git pull --rebase` sebelum mengubah, push ditolak = tarik lagi lalu push lagi, tanpa `--force` (aturan lengkap di `AGENTS.md`). Hasil agen lain tidak boleh hilang.
 - Pencatatan otomatis tanpa pemilik: tiap sumber menulis berkasnya sendiri di [pelajaran-otomatis/](pelajaran-otomatis/). Larangan otomatis (GPU yang gagal berulang tanpa hasil) ada di sana; baca semua berkas di folder itu sebelum memilih GPU.
+
+## 11. Riset HPP dulu, baru sewa (wajib)
+
+Ditambahkan atas perintah pemilik, 6 Des 2026. Sebelum memakai jalur baru, mengubah setelan jalur, atau memilih GPU untuk pekerjaan yang belum diriset: jawab lima pertanyaan di [riset-hpp.md](riset-hpp.md) dengan angka.
+
+1. Butuh apa saja (VGA saja atau CPU juga; VRAM, inti, disk, unduhan).
+2. Apa pembatas kecepatannya dan di mana plafonnya.
+3. VGA mana yang paling menekan harga jadi (harga satuan, bukan per jam).
+4. Per batch berapa banyak (kurva isi batch, dibatasi produksi x lama tunggu).
+5. Jatuhnya satuan berapa (pasang + kerja + unduhan, $ dan Rp, per hari dan per bulan).
