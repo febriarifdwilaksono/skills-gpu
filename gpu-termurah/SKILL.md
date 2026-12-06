@@ -9,6 +9,8 @@ Ukuran yang dikejar: **biaya per video (per hasil), bukan harga per jam.** GPU m
 
 Rumus: `biaya per video = harga_per_jam / 60 * menit_per_video`. Laju minimum host = `bingkai_video * harga_per_jam / (60 * biaya_maks_per_video)`.
 
+Vast.ai (tarif unduhan per GB, waktu pasang dibayar): rumus lengkap dengan biaya pasang dan unduhan ada di [vastai.md](vastai.md) bagian 2. Rumus di atas hanya berlaku kalau pasang dan unduhan gratis atau sudah kecil dibagi isi batch.
+
 ## 1. Daftar jalur (pilih dulu sesuai pekerjaan)
 
 Tiap kebutuhan render punya jalur sendiri: ciri, saringan khusus, dan data riset. Baca `SKILL.md` ini (aturan umum), lalu berkas jalurnya.
@@ -113,3 +115,13 @@ Data riset ada di berkas jalur masing-masing (bagian 1). Tambahkan, jangan hapus
 ## Rujukan implementasi
 
 Lihat bagian akhir tiap berkas jalur.
+
+## 9. Vast.ai (penyedia kedua)
+
+Ditambahkan YT-Motion, 6 Des 2026. Baca [vastai.md](vastai.md) sebelum memilih atau menyewa mesin Vast.ai.
+
+- Urutkan dari biaya per video jadi, termasuk waktu pasang, waktu unduh, dan tarif unduhan host. Jangan urutkan dari harga per jam.
+- Hanya host terverifikasi. Selalu.
+- Filter harga, internet, dan bandwidth longgar; rumus per video yang memilih. Hitung alasan gugur.
+- Tampilkan 30 mesin siap termurah per video. Pemilik boleh memilih satu mesin manual per jalur.
+- RunPod dan Vast.ai punya saklar sendiri. Dua-duanya aktif: Vast.ai dicoba dulu, RunPod cadangan.

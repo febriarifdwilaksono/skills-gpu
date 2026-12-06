@@ -62,3 +62,14 @@ Implementasi: YT-Motion `server/teknik3d/runpod.mjs`:
 - `pilihanPod`, `nilaiKomunitas`, `kelasCpu`: memilih host.
 - `ukurInternet`: cek internet host.
 - `renderAntrean`: antrean render.
+
+### Vast.ai (YT-Motion, 6 Des 2026)
+
+Rumus umum dan filter lengkap: [../vastai.md](../vastai.md). Angka jalur ini:
+
+- Pasang tanpa unduhan ±6 menit. Unduhan ±3 GB per batch. Disk 80 GB.
+- Kerja per video = 3171 bingkai / (100 x min(1, TF/12) x min(1, inti/10)) menit. Dasar data riset di atas: RTX 2000 Ada 103 bingkai/menit, RTX A4500 89, RTX 4080 SUPER 108. GPU di atas ±12 TF hampir tidak mempercepat (CPU membatasi); jatah 5 inti turun ke 65.
+- Isi batch perkiraan 10 video.
+- Filter: VRAM >= 16 GB, GeForce atau kerja, driver >= 580, CUDA >= 13,0, CPU >= 8 inti (rumus menurunkan kecepatan di bawah 10 inti), keandalan >= 0,98, harga <= $0,5/jam, internet >= 200 Mb/s, tarif unduhan <= $0,05/GB, tersedia >= 8 jam, tolak CN dan RTX PRO 4000 Blackwell.
+- Katalog 6 Des: RTX 5060 Ti $0,142/jam, 8 inti = ±$0,096/video (Rp1.763); RTX 4060 Ti $0,174/jam, 12 inti = ±$0,099.
+- Belum ada batch Blender nyata di Vast.ai. Isi data riset setelah batch pertama: GPU, CPU, jatah inti, bingkai/menit, menit pasang, biaya per video.
