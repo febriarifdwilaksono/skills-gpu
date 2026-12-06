@@ -10,3 +10,4 @@
   - Kalau hasil baru bertentangan dengan yang lama, tulis keduanya berdampingan beserta kondisi ujinya (resolusi, sampel, jumlah proses, jatah inti). Biarkan pembaca melihat bedanya.
   - Aturan umum (bagian 1-7) boleh dilengkapi. Mengubah atau menghapus aturan umum hanya dengan persetujuan pemilik.
 - Sebelum mengubah: `git pull`. Setelah: commit, lalu `git push`. Bentrok saat pull = gabungkan kedua isi, jangan pilih salah satu.
+- **Wajib mencatat kesalahan dan pelajaran** di `gpu-termurah/pelajaran.md` sesudah tiap batch, uji, atau kejadian (pemilik 6 Des 2026). Tujuannya HPP per video makin kecil.

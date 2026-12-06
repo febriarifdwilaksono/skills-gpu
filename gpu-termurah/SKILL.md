@@ -100,6 +100,7 @@ Kegagalan "nyata" untuk menilai CPU: uji melewati batas waktu, GPU 0%, pasang ga
    - biaya per video jadi;
    - rupiah (kurs 18.400).
 3. Jangan pernah mencetak API key. Baca dari penyimpanan rahasia.
+4. Catat kesalahan dan pelajaran batch ini di [pelajaran.md](pelajaran.md) (wajib, pemilik 6 Des 2026). Sumber: catatan otomatis aplikasi dan log batch.
 
 ## 7. Menambah pekerjaan atau pengalaman baru
 
@@ -126,3 +127,12 @@ Ditambahkan YT-Motion, 6 Des 2026. Baca [vastai.md](vastai.md) sebelum memilih a
 - Tampilkan 30 mesin siap termurah per video. Pemilik boleh memilih satu mesin manual per jalur.
 - RunPod dan Vast.ai punya saklar sendiri. Dua-duanya aktif: Vast.ai dicoba dulu, RunPod cadangan.
 - Studio Animasi AI (jalur `video-ai-comfyui` dan `lora-karakter`, 6 Des 2026): rumus HPP per klip, filter dua mode (otomatis/manual), pembelajaran dari render nyata, minimum antrean, dan unduh-lalu-hapus hasil ada di [vastai.md](vastai.md) bagian 8.
+
+## 10. Kesalahan dan pelajaran (wajib)
+
+Ditambahkan atas perintah pemilik, 6 Des 2026: "setiap kesalahan dan pembelajaran wajib terus dicatat guna memperkecil hpp, catat semua nya dan atur dari skill-gpu".
+
+- Sebelum memilih GPU: baca [pelajaran.md](pelajaran.md) bagian 4-5. Jangan mengulang kesalahan yang statusnya `berlaku`.
+- Sesudah tiap batch, uji, atau kejadian: tulis kejadian baru di pelajaran.md bagian 4 (penyebab, biaya terbuang, pencegahan, status).
+- Catatan otomatis YT-Motion: `data/gpu-pelajaran/kejadian.jsonl` dan menu GPU Cloud panel "Kesalahan & pelajaran".
+- Hanya menambah. Pelajaran lama yang tidak tepat lagi diberi status `diganti`, tidak dihapus.

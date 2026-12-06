@@ -1,0 +1,73 @@
+# Kesalahan dan pelajaran (wajib dicatat)
+
+Pemilik, 6 Des 2026: "setiap kesalahan dan pembelajaran wajib terus dicatat guna memperkecil hpp, catat semua nya dan atur dari skill-gpu".
+
+Tujuannya satu: **HPP (biaya per video jadi) makin kecil.** Kesalahan yang sudah dibayar tidak boleh dibayar lagi oleh agen lain.
+
+## 1. Kapan wajib mencatat
+
+Setiap agen yang menyewa GPU (RunPod, Vast.ai, atau penyedia lain), sesudah tiap batch, uji, atau kejadian:
+
+- mesin ditolak atau dihapus sebelum menghasilkan video (biaya terbuang);
+- batch gagal, macet, atau kena batas waktu;
+- mesin tertinggal (yatim) dan terus ditagih;
+- perkiraan biaya meleset jauh dari biaya nyata (lebih dari 30%);
+- ada cara baru yang terbukti lebih murah, atau angka terukur baru (laju, menit pasang, kerja per video).
+
+Tidak ada kejadian baru = tidak perlu menulis. Kejadian yang sama terulang = tambahkan hitungan dan tanggalnya pada baris yang sudah ada, jangan menulis baris kembar.
+
+## 2. Cara mencatat
+
+1. `git pull` repo skill ini.
+2. Tambahkan baris di tabel bagian 4, paling bawah, dengan format:
+
+   | Tanggal | Sumber | Jalur | Kejadian | Biaya terbuang | Penyebab | Pencegahan | Status |
+
+   - Sumber = aplikasi atau agen dan penyedia (contoh: "YT-Motion, RunPod Community").
+   - Biaya terbuang dalam $ dan Rp (kurs 18.400). Tidak tahu pasti: tulis perkiraan dan tandai "±".
+   - Pencegahan = aturan yang bisa dipakai agen lain (filter, angka batas, langkah cek). Bukan "lebih hati-hati".
+   - Status: `berlaku` (sudah jadi aturan atau kode), `usul` (belum dipasang), `diganti` (ada pelajaran baru yang lebih tepat; sebut barisnya).
+3. Kalau pelajaran mengubah angka atau saringan jalur: tambahkan juga di "Data riset" berkas jalurnya (`jalur/*.md`) atau di `vastai.md`. Hanya menambah, dengan tanggal.
+4. Commit satu topik per commit, lalu `git push`.
+5. Repo publik: jangan tulis IP host, ID pod/mesin, kunci, atau data pribadi.
+
+## 3. Sumber catatan otomatis
+
+Aplikasi YT-Motion mencatat setiap mesin GPU yang dihapus di tiga jalur (suara, 3D Blender, 3D WebGL), baik RunPod maupun Vast.ai:
+
+- Berkas: `data/gpu-pelajaran/kejadian.jsonl` (satu baris per mesin: jalur, penyedia, GPU, harga, menit, biaya, video jadi, alasan ditutup, terbuang ya/tidak).
+- Tampilan: menu GPU Cloud, panel "Kesalahan & pelajaran" (biaya terbuang, persennya, kebocoran terbesar per alasan, GPU yang paling sering gagal, biaya per video nyata).
+- Agen membaca berkas itu (baca saja), lalu menulis penyebab dan pencegahan di bagian 4. Aplikasi tidak menulis ke repo ini sendiri.
+
+Catatan lain di YT-Motion yang ikut dibaca: `data/teknik3d/bench/riwayat_pod.jsonl` (host Blender diuji), `data/suara-runpod/kinerja.json` dan `biaya.json` (suara), `data/webgl3d/biaya.json`, `data/vastai/biaya.jsonl`.
+
+## 4. Catatan
+
+| Tanggal | Sumber | Jalur | Kejadian | Biaya terbuang | Penyebab | Pencegahan | Status |
+|---|---|---|---|---|---|---|---|
+| 3-5 Des 2026 | YT-Motion, RunPod Secure | blender-cycles | RTX A5000 0 dari 7 host lolos uji; 7,7-49 bingkai/menit | ± beberapa sen per host | selalu Intel Xeon Gold 6342 (CPU pengumpan lemah) | tolak Xeon Gold 6342/6138/Cascade Lake sebelum memasang Blender | berlaku |
+| 3-5 Des 2026 | YT-Motion, RunPod Secure | blender-cycles | RTX 4000 Ada / A4000 0 lolos | ± beberapa sen per host | EPYC Zen2 (7502/7352/7702) 65-78 bingkai/menit | tolak Zen2 untuk Blender; utamakan EPYC Zen3/Zen4 | berlaku |
+| 4 Des 2026 | YT-Motion, RunPod | blender-cycles | menunggu stok sambil menguji host baru tiap 15 menit | ±$0,1/jam | host yang sama diuji ulang | host atau kombinasi GPU+CPU+jatah inti yang sudah ditolak dalam 24 jam ditolak tanpa uji ulang | berlaku |
+| 4 Des 2026 | YT-Motion, RunPod | blender-cycles | jatah inti 5,1 ditolak; 6 proses tanpa MPS lambat | ± beberapa sen | jatah inti cgroup < 6-7 | cek jatah inti sebelum memasang Blender; bagus >= 10 | berlaku |
+| 5 Des 2026 | YT-Motion, RunPod Community | blender-cycles | RTX 3090 dengan i7-11700F: uji tidak selesai, GPU 0% | ± harga uji | Blender jatuh ke CPU (PC rumahan) | `nvidia-smi` 0% 6 kali berturut-turut = hapus pod saat itu juga | berlaku |
+| 5 Des 2026 | YT-Motion, RunPod Community | blender-cycles | host dicabut di tengah render | sebagian render | host Community bisa ditarik kapan saja | unduh tiap video begitu jadi; lanjutkan sisa di pod baru | berlaku |
+| 5 Des 2026 | YT-Motion, RunPod Community | blender-cycles | koneksi putus saat disiapkan (RTX 4080 SUPER) | ± beberapa sen | host tidak stabil | host yang putus saat disiapkan ditolak dan diblokir 15 menit | berlaku |
+| 5 Des 2026 | YT-Motion, RunPod | blender-cycles | batch 6 video $0,594; 4 host ditolak | $0,037 (Rp681) | host CPU lemah | saringan CPU sebelum pod dibuat; hitung terbuang di laporan | berlaku |
+| 5 Des 2026 | YT-Motion, RunPod Secure | suara-tts | A40 berstok tetap ditolak "no longer any instances" | 0 | stok Secure per data center, bukan global | buat pod Secure di data center yang menyebut stok | berlaku |
+| 5 Des 2026 | YT-Motion, RunPod Community | suara-tts | pasang sampai model siap 10 menit (uji ±5,5) | ±$0,02 per batch | jaringan Community lebih pelan dari uji | pakai menit pasang nyata (median 8 pod terakhir) untuk perkiraan, bukan angka uji | berlaku |
+| 5 Des 2026 | YT-Motion, uji suara | suara-tts | pod uji tertinggal 55 menit | $0,52 (Rp9.568) | proses agen dibunuh (TaskStop / sesi tertutup) tanpa menjalankan `finally` | setelah uji atau dihentikan, selalu cek daftar pod/mesin dan hapus yang yatim; aplikasi menghapus yatim saat menyala | berlaku |
+| 5 Des 2026 | YT-Motion, PC Windows | semua | kirim berkas ke pod gagal | 0 (menunda batch) | `tar` Git Bash membaca `C:/...` sebagai host jarak jauh | pakai `C:/Windows/System32/tar.exe` | berlaku |
+| 5 Des 2026 | YT-Motion, RunPod | suara-tts | kunci API tanpa `billing:read` | 0 | tagihan resmi tidak bisa ditarik | hitung biaya dari lama mesin x harga; cocokkan dengan tagihan sesekali | berlaku |
+| 5 Des 2026 | YT-Motion, uji WebGL | webgl-chrome | RTX A5000 2,4x durasi film, A4000 2,7x, RTX 3070 1,6x | 0 (uji) | render Chrome dibatasi CPU/clock; kartu kerja lebih lambat | WebGL: GeForce saja, GPU di atas kelas RTX 3070 tidak dibayar lebih | berlaku |
+| 6 Des 2026 | YT-Motion, Vast.ai (katalog) | suara-tts | termurah per jam (RTX 4060 Ti $0,144/jam, tarif unduhan $0,0039/GB) Rp61/klip; mesin $0,257/jam tarif $0,001/GB Rp41/klip | ±Rp20/klip kalau memilih per jam | biaya pasang + tarif unduhan host lebih besar dari sewa kerja | urutkan Vast.ai dari biaya per video (pasang, waktu unduh, tarif unduhan); filter harga/bandwidth longgar | berlaku |
+| 6 Des 2026 | YT-Motion, Vast.ai | semua | filter harga per jam ketat membuang mesin yang lebih murah per klip | tidak terukur | filter dipakai sebagai alat memilih | filter hanya untuk keselamatan (VRAM, CUDA, verified, negara); rumus per video yang memilih; hitung alasan gugur | berlaku |
+| 6 Des 2026 | YT-Motion, Vast.ai | semua | host tidak terverifikasi berisiko gagal | - | host perorangan beragam | host terverifikasi wajib, tidak bisa dimatikan | berlaku |
+| 6 Des 2026 | YT-Motion | semua | belum ada catatan otomatis per mesin gagal di suara dan WebGL | tidak terukur | biaya terbuang tidak terlihat per alasan | catat setiap mesin yang dihapus (`data/gpu-pelajaran/kejadian.jsonl`) dan tampilkan kebocoran terbesar | berlaku |
+
+## 5. Pola kebocoran HPP (ringkasan untuk dibaca cepat)
+
+1. **Host jelek yang sempat disewa.** Saring sebelum menyewa (CPU, jatah inti, verified, negara), bukan sesudah.
+2. **Biaya pasang dan unduhan.** Kumpulkan banyak video per mesin; pilih host berinternet cepat dan bertarif unduhan rendah.
+3. **Mesin yatim.** Selalu periksa daftar mesin sesudah batch atau uji yang dihentikan.
+4. **Membayar kecepatan yang tidak terpakai.** Tiap jalur punya plafon (WebGL kelas RTX 3070, Blender dibatasi CPU).
+5. **Perkiraan dari angka uji.** Ganti dengan angka nyata (median beberapa batch terakhir) begitu ada.
