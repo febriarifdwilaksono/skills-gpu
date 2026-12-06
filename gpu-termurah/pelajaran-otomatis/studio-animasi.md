@@ -21,3 +21,9 @@ Ditulis otomatis tiap sesi GPU selesai (`core/skills_gpu.py` di Studio Animasi A
 - `wan22_flf2v_draft`: hangat 29.0 s (n=1), dingin 41.0 s
 - Pembelajaran: RTX PRO 4500 = 0.39x kecepatan RTX 3090 (1 job hangat), ±251 detik/klip, HPP GPU $0.0291/klip (tanpa biaya pasang).
 - Biaya sesi $0.111, alasan berhenti: uji banding.
+
+<!-- jalur: video-ai-comfyui -->
+## 2026-12-06 10:40 WIB · Koreksi catatan RTX PRO 4500 di atas (ditulis tangan)
+
+- "Pasang 10.7 menit" salah: yang benar 6,0 menit. Angka 10,7 tercatat dua kali karena restart ComfyUI percobaan pertama gagal (venv tidak aktif di shell SSH: "nohup: failed to run"), dicoba ulang 4,7 menit kemudian. Sudah diperbaiki: pasang dicatat sekali per mesin.
+- "0.39x kecepatan RTX 3090, ±251 detik/klip" salah: rumus lama menskalakan semua dari satu job draft hangat. Klip nyata 69,6 dtk (draft 29 + RIFE 8,5 + upscale 24,6 + keyframe 29,8/4), 1,4x lebih cepat dari 3090. Rumus baru: `../vastai.md` bagian 8g.

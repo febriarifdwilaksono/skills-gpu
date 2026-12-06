@@ -190,3 +190,31 @@ Pemilik: pembelajaran wajib jalan terus supaya biaya dan HPP produksi turun.
 - Satu sewa sebelum `/ssh/` didaftarkan tidak bisa di-SSH; daftarkan kunci dulu (`POST /ssh/` sekali per akun).
 
 Rujukan implementasi: Studio Animasi AI `core/vast.py` (filter, `hitung_hpp`, `cari`), `core/belajar.py`, `core/gpu.py` (`nyalakan_vast`, `hapus_hasil`, `antrean_render`), tab dashboard `app/templates/vast.html`.
+
+### 8g. Racikan HPP v2 Studio Animasi AI (6 Des 2026, `core/hpp.py`): perkiraan mendekati biaya asli
+
+Pengganti rumus 8b (8b tetap sebagai sejarah). Dikalibrasi ke dua render nyata: RTX 3090 RunPod 98 dtk/klip, RTX PRO 4500 Vast 69,6 dtk/klip.
+
+```
+detik_klip = DASAR * (0,4 * faktor_gpu + 0,6 * faktor_host) * koreksi       DASAR = 98 / (0,4 + 0,6*1,15) = 89,9
+faktor_host = RAM (<48 GB x3,0 | 48-64 x1,15 | >=64 x1,0) * PCIe (akar(12/pcie_bw), batas 0,85-1,5)
+              * disk_bw < 1000 MB/s x1,15 * vCPU < 8 x1,1
+harga_jam  = dph_base + storage_cost * disk_GB / 730      (iklan dph_total BELUM termasuk disk yang disewa:
+                                                           RTX PRO 4500 iklan $0,373, tagihan $0,4167 = rumus ini)
+menit_setup = terukur per mesin, atau 2,5 + 70 GB * 1000 / min(iklan_MBps * efisiensi_unduh, 400) / 60
+              efisiensi_unduh = median(unduh nyata / iklan) dari sesi nyata (awal 0,15; RTX PRO 4500: 334/2048 = 0,163)
+hpp_klip   = harga_jam * detik_klip / 3600 + 0,03 GB * inet_up_cost + (harga_jam * menit_setup / 60 + 70 * inet_down_cost) / klip_per_sesi
+koreksi    = (n * median(nyata/rumus GPU ini) + k_semua) / (n + 1);  k_semua = (N * median(semua) + 2 * 1,0) / (N + 2)
+```
+
+**Kenapa porsi host 0,6:** draft kita pendek (49 frame, sedikit langkah), jadi sebagian besar waktu habis memindah model RAM <-> GPU, bukan menghitung. Bukti: RTX PRO 4500 (benchmark 2,2x lebih cepat dari 3090) hanya 1,4x lebih cepat di klip kita; RTX A4500 dengan RAM 31 GB: draft hangat 132 dtk vs 11 dtk di 3090 RAM 58 GB.
+
+**faktor_gpu** (waktu relatif RTX 3090; benchmark RunPod Okt 2026, Wan 2.2 14B fp8 1280x704 81 frame 20 langkah, 22 GPU; p = perkiraan): B300 0,128 · B200 0,135 · H100 SXM 0,164 · H200 0,171 · RTX PRO 6000 0,174 · H100 PCIe 0,260 · H100 NVL 0,262 · RTX 5090 0,282 (dari tabel fp16) · A100 SXM 0,331 · RTX PRO 5000 0,36p · A100 PCIe 0,387 · L40S 0,404 · RTX 4090 0,411 · RTX PRO 4500 0,447 · RTX 6000 Ada 0,450 · L40 0,467 · RTX 5000 Ada 0,52p · RTX 4500 Ada 0,62p · RTX PRO 4000 0,631 · RTX A6000 0,706 · A40 0,731 · RTX 3090 Ti 0,90p · RTX A5000 0,917 · RTX 3090 1,0 · L4 1,10. GPU lain: 35,5 / TFLOPS fp32 (maks 120).
+
+**Spesifikasi minimum render** (Wan 2.2 14B fp8 + Qwen Image Edit fp8 + RIFE + ESRGAN): VRAM >= 24 GB (16 GB butuh model q4 dan keyframe gagal di uji), RAM >= 48 GB (ideal 64+), PCIe >= 8 GB/s, vCPU >= 8, disk 120 GB, CUDA >= 12.8, unduh iklan >= 800 Mbps. VRAM 32 GB terisi 98,6% tanpa OOM (ComfyUI sengaja menyimpan model di VRAM; bukan beban berlebih).
+
+**Uji nyata RTX PRO 4500 Vast (6 Des 2026):** boot 147 dtk, pasang 6,0 mnt (334 MB/s), keyframe 4 gambar 35 dtk (dingin), draft 41 dtk dingin / 29 dtk hangat, RIFE 10 dtk, upscale 29 dtk, tanpa OOM, folder output server kosong (hasil diunduh lalu dihapus satu per satu). Biaya GPU $0,1105 + unduhan model ±$0,08. Perkiraan v2 67 dtk/klip vs nyata 69,6 (selisih 4%).
+
+**Kurva isi batch** (RTX PRO 4500 $0,4167/jam, pasang 6 mnt, unduh $0,00115/GB; kurs 18.400): HPP per klip 3 detik = $0,00806 + $0,122/n. Batch 5 Rp598 · 10 Rp373 · 20 Rp261 · 30 Rp223 · 50 Rp193 · 100 Rp171. Batas bawah Rp148. Minimum antrean studio default 3 (Rp897/klip): naikkan ke 10+ bila produksi memungkinkan.
+
+**Restart ComfyUI di Vast: jangan reboot container.** Reboot (`PUT /api/v0/instances/reboot/{id}/`) tidak terdokumentasi menjalankan ulang onstart, jadi watchdog + ComfyUI bisa tidak hidup lagi dan port publik bisa berubah. `start.sh` image runpod/comfyui juga tidak aman dijalankan ulang (sshd/jupyter/filebrowser bentrok port). Studio: catat argv + environ + cwd proses ComfyUI dari `/proc`, matikan proses itu saja, jalankan ulang perintah yang sama dengan environ lamanya (venv: "python" tanpa path), tunggu `/system_stats` menjawab (`scripts/restart_comfy.sh`). Cocokkan proses lewat argv[0]=python* + argumen persis `main.py`, bukan teks perintah utuh (shell induk ikut terbunuh).
