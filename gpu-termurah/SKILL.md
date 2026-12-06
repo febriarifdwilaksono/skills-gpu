@@ -125,3 +125,4 @@ Ditambahkan YT-Motion, 6 Des 2026. Baca [vastai.md](vastai.md) sebelum memilih a
 - Filter harga, internet, dan bandwidth longgar; rumus per video yang memilih. Hitung alasan gugur.
 - Tampilkan 30 mesin siap termurah per video. Pemilik boleh memilih satu mesin manual per jalur.
 - RunPod dan Vast.ai punya saklar sendiri. Dua-duanya aktif: Vast.ai dicoba dulu, RunPod cadangan.
+- Studio Animasi AI (jalur `video-ai-comfyui` dan `lora-karakter`, 6 Des 2026): rumus HPP per klip, filter dua mode (otomatis/manual), pembelajaran dari render nyata, minimum antrean, dan unduh-lalu-hapus hasil ada di [vastai.md](vastai.md) bagian 8.
