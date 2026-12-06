@@ -1,0 +1,1358 @@
+[
+ {
+  "id": "AMD Instinct MI300X OAM",
+  "nama": "MI300X",
+  "vram_gb": 192,
+  "pabrikan": "AMD",
+  "harga": {
+   "community": 0.5,
+   "secure": 2.39
+  },
+  "maks_gpu": {
+   "community": 0,
+   "secure": 8
+  },
+  "pool": null,
+  "min_ram": 283,
+  "min_vcpu": 24,
+  "stok_secure": "LOW",
+  "cuda_secure": [],
+  "dc_secure": [
+   "EU-RO-1"
+  ],
+  "stok_community": "NONE",
+  "cuda_community": [],
+  "dc_community": []
+ },
+ {
+  "id": "AMD Instinct MI350 OAM",
+  "nama": "MI350X",
+  "vram_gb": 294,
+  "pabrikan": "AMD",
+  "harga": {
+   "community": 0.5,
+   "secure": 5.49
+  },
+  "maks_gpu": {
+   "community": 0,
+   "secure": 8
+  },
+  "pool": null,
+  "min_ram": 283,
+  "min_vcpu": 32,
+  "stok_secure": "LOW",
+  "cuda_secure": [],
+  "dc_secure": [],
+  "stok_community": "NONE",
+  "cuda_community": [],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA A100 80GB PCIe",
+  "nama": "A100 PCIe",
+  "vram_gb": 80,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 1.19,
+   "secure": 2.09,
+   "serverless": 2.99
+  },
+  "maks_gpu": {
+   "community": 1,
+   "secure": 8
+  },
+  "pool": "AMPERE_80",
+  "min_ram": 117,
+  "min_vcpu": 12,
+  "stok_secure": "LOW",
+  "cuda_secure": [
+   "13.2"
+  ],
+  "dc_secure": [
+   "CA-MTL-3",
+   "EU-RO-1",
+   "US-KS-2",
+   "US-MO-1"
+  ],
+  "stok_community": "NONE",
+  "cuda_community": [],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA A100-SXM4-40GB",
+  "nama": "A100 SXM 40GB",
+  "vram_gb": 40,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 1,
+   "secure": 0
+  },
+  "maks_gpu": {
+   "community": 2,
+   "secure": 0
+  },
+  "pool": null,
+  "min_ram": null,
+  "min_vcpu": null,
+  "stok_secure": "NONE",
+  "cuda_secure": [],
+  "dc_secure": [],
+  "stok_community": "LOW",
+  "cuda_community": [
+   "13.1"
+  ],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA A100-SXM4-80GB",
+  "nama": "A100 SXM",
+  "vram_gb": 80,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 1.39,
+   "secure": 2.19,
+   "serverless": 2.99
+  },
+  "maks_gpu": {
+   "community": 8,
+   "secure": 8
+  },
+  "pool": "AMPERE_80",
+  "min_ram": 117,
+  "min_vcpu": 16,
+  "stok_secure": "HIGH",
+  "cuda_secure": [
+   "13.2"
+  ],
+  "dc_secure": [
+   "EUR-IS-1",
+   "US-KS-2",
+   "US-MD-1",
+   "US-MO-1",
+   "US-WA-1"
+  ],
+  "stok_community": "LOW",
+  "cuda_community": [
+   "13.1"
+  ],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA A40",
+  "nama": "A40",
+  "vram_gb": 48,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 0.35,
+   "secure": 0.59,
+   "serverless": 1.22
+  },
+  "maks_gpu": {
+   "community": 1,
+   "secure": 10
+  },
+  "pool": "AMPERE_48",
+  "min_ram": 43,
+  "min_vcpu": 9,
+  "stok_secure": "HIGH",
+  "cuda_secure": [
+   "13.2"
+  ],
+  "dc_secure": [
+   "CA-MTL-1",
+   "EU-SE-1"
+  ],
+  "stok_community": "NONE",
+  "cuda_community": [],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA B200",
+  "nama": "B200",
+  "vram_gb": 180,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 5.98,
+   "secure": 8.99,
+   "serverless": 12.19
+  },
+  "maks_gpu": {
+   "community": 0,
+   "secure": 8
+  },
+  "pool": "BLACKWELL_180",
+  "min_ram": 251,
+  "min_vcpu": 24,
+  "stok_secure": "LOW",
+  "cuda_secure": [
+   "13.2"
+  ],
+  "dc_secure": [
+   "EU-RO-1",
+   "US-CA-2",
+   "US-NC-2"
+  ],
+  "stok_community": "NONE",
+  "cuda_community": [],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA B300 SXM6 AC",
+  "nama": "B300",
+  "vram_gb": 288,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 6.94,
+   "secure": 9.29,
+   "serverless": 13.99
+  },
+  "maks_gpu": {
+   "community": 0,
+   "secure": 8
+  },
+  "pool": "BLACKWELL_288",
+  "min_ram": 188,
+  "min_vcpu": 16,
+  "stok_secure": "HIGH",
+  "cuda_secure": [
+   "13.2"
+  ],
+  "dc_secure": [
+   "EU-NL-1",
+   "EUR-IS-1",
+   "US-WA-2"
+  ],
+  "stok_community": "NONE",
+  "cuda_community": [],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA B300 SXM6 PC",
+  "nama": "B300 PC",
+  "vram_gb": 288,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 6.94,
+   "secure": 9.29,
+   "serverless": 13.99
+  },
+  "maks_gpu": {
+   "community": 0,
+   "secure": 8
+  },
+  "pool": "BLACKWELL_288",
+  "min_ram": 377,
+  "min_vcpu": 16,
+  "stok_secure": "LOW",
+  "cuda_secure": [
+   "13.2"
+  ],
+  "dc_secure": [],
+  "stok_community": "NONE",
+  "cuda_community": [],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA GeForce RTX 3070",
+  "nama": "RTX 3070",
+  "vram_gb": 8,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 0.13,
+   "secure": 0
+  },
+  "maks_gpu": {
+   "community": 6,
+   "secure": 0
+  },
+  "pool": null,
+  "min_ram": null,
+  "min_vcpu": null,
+  "stok_secure": "NONE",
+  "cuda_secure": [],
+  "dc_secure": [],
+  "stok_community": "LOW",
+  "cuda_community": [
+   "13.0"
+  ],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA GeForce RTX 3080",
+  "nama": "RTX 3080",
+  "vram_gb": 10,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 0.17,
+   "secure": 0
+  },
+  "maks_gpu": {
+   "community": 2,
+   "secure": 0
+  },
+  "pool": null,
+  "min_ram": null,
+  "min_vcpu": null,
+  "stok_secure": "NONE",
+  "cuda_secure": [],
+  "dc_secure": [],
+  "stok_community": "NONE",
+  "cuda_community": [],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA GeForce RTX 3080 Ti",
+  "nama": "RTX 3080 Ti",
+  "vram_gb": 12,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 0.18,
+   "secure": 0
+  },
+  "maks_gpu": {
+   "community": 4,
+   "secure": 0
+  },
+  "pool": null,
+  "min_ram": null,
+  "min_vcpu": null,
+  "stok_secure": "NONE",
+  "cuda_secure": [],
+  "dc_secure": [],
+  "stok_community": "NONE",
+  "cuda_community": [],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA GeForce RTX 3090",
+  "nama": "RTX 3090",
+  "vram_gb": 24,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 0.22,
+   "secure": 0.5,
+   "serverless": 0.75
+  },
+  "maks_gpu": {
+   "community": 8,
+   "secure": 8
+  },
+  "pool": "AMPERE_24",
+  "min_ram": 125,
+  "min_vcpu": 32,
+  "stok_secure": "LOW",
+  "cuda_secure": [
+   "13.2"
+  ],
+  "dc_secure": [
+   "EU-CZ-1"
+  ],
+  "stok_community": "LOW",
+  "cuda_community": [
+   "13.0"
+  ],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA GeForce RTX 3090 Ti",
+  "nama": "RTX 3090 Ti",
+  "vram_gb": 24,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 0.27,
+   "secure": 0.46
+  },
+  "maks_gpu": {
+   "community": 4,
+   "secure": 0
+  },
+  "pool": null,
+  "min_ram": null,
+  "min_vcpu": null,
+  "stok_secure": "NONE",
+  "cuda_secure": [],
+  "dc_secure": [],
+  "stok_community": "LOW",
+  "cuda_community": [
+   "13.0"
+  ],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA GeForce RTX 4070 Ti",
+  "nama": "RTX 4070 Ti",
+  "vram_gb": 12,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 0.19,
+   "secure": 0.5
+  },
+  "maks_gpu": {
+   "community": 5,
+   "secure": 0
+  },
+  "pool": null,
+  "min_ram": null,
+  "min_vcpu": null,
+  "stok_secure": "NONE",
+  "cuda_secure": [],
+  "dc_secure": [],
+  "stok_community": "NONE",
+  "cuda_community": [],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA GeForce RTX 4080",
+  "nama": "RTX 4080",
+  "vram_gb": 16,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 0.27,
+   "secure": 0.5
+  },
+  "maks_gpu": {
+   "community": 2,
+   "secure": 0
+  },
+  "pool": null,
+  "min_ram": null,
+  "min_vcpu": null,
+  "stok_secure": "NONE",
+  "cuda_secure": [],
+  "dc_secure": [],
+  "stok_community": "NONE",
+  "cuda_community": [],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA GeForce RTX 4080 SUPER",
+  "nama": "RTX 4080 SUPER",
+  "vram_gb": 16,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 0.28,
+   "secure": 0.5
+  },
+  "maks_gpu": {
+   "community": 4,
+   "secure": 0
+  },
+  "pool": null,
+  "min_ram": null,
+  "min_vcpu": null,
+  "stok_secure": "NONE",
+  "cuda_secure": [],
+  "dc_secure": [],
+  "stok_community": "NONE",
+  "cuda_community": [],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA GeForce RTX 4090",
+  "nama": "RTX 4090",
+  "vram_gb": 24,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 0.34,
+   "secure": 0.89,
+   "serverless": 1.34
+  },
+  "maks_gpu": {
+   "community": 10,
+   "secure": 8
+  },
+  "pool": "ADA_24",
+  "min_ram": 41,
+  "min_vcpu": 8,
+  "stok_secure": "MEDIUM",
+  "cuda_secure": [
+   "13.2"
+  ],
+  "dc_secure": [
+   "EU-RO-1",
+   "EUR-IS-1",
+   "US-IL-1",
+   "US-TX-3"
+  ],
+  "stok_community": "LOW",
+  "cuda_community": [
+   "13.0"
+  ],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA GeForce RTX 5080",
+  "nama": "RTX 5080",
+  "vram_gb": 16,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 0.39,
+   "secure": 0.59
+  },
+  "maks_gpu": {
+   "community": 8,
+   "secure": 0
+  },
+  "pool": null,
+  "min_ram": null,
+  "min_vcpu": null,
+  "stok_secure": "NONE",
+  "cuda_secure": [],
+  "dc_secure": [],
+  "stok_community": "LOW",
+  "cuda_community": [
+   "13.0"
+  ],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA GeForce RTX 5090",
+  "nama": "RTX 5090",
+  "vram_gb": 32,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 0.69,
+   "secure": 1.39,
+   "serverless": 1.89
+  },
+  "maks_gpu": {
+   "community": 8,
+   "secure": 8
+  },
+  "pool": "ADA_32_PRO",
+  "min_ram": 31,
+  "min_vcpu": 15,
+  "stok_secure": "LOW",
+  "cuda_secure": [
+   "13.2"
+  ],
+  "dc_secure": [
+   "EU-RO-1",
+   "EUR-IS-1",
+   "EUR-NO-1"
+  ],
+  "stok_community": "NONE",
+  "cuda_community": [],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA H100 80GB HBM3",
+  "nama": "H100 SXM",
+  "vram_gb": 80,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 2.69,
+   "secure": 4.39,
+   "serverless": 5.89
+  },
+  "maks_gpu": {
+   "community": 1,
+   "secure": 8
+  },
+  "pool": "ADA_80_PRO",
+  "min_ram": 125,
+  "min_vcpu": 8,
+  "stok_secure": "HIGH",
+  "cuda_secure": [
+   "13.2"
+  ],
+  "dc_secure": [
+   "AP-IN-1",
+   "AP-IN-2",
+   "AP-JP-1",
+   "CA-MTL-1",
+   "EU-FR-1",
+   "EUR-IS-1",
+   "EUR-IS-3",
+   "EUR-NO-2",
+   "US-CA-2",
+   "US-GA-2",
+   "US-MO-1",
+   "US-NE-1"
+  ],
+  "stok_community": "NONE",
+  "cuda_community": [],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA H100 NVL",
+  "nama": "H100 NVL",
+  "vram_gb": 94,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 2.59,
+   "secure": 3.19,
+   "serverless": 5.89
+  },
+  "maks_gpu": {
+   "community": 10,
+   "secure": 8
+  },
+  "pool": "ADA_80_PRO",
+  "min_ram": 173,
+  "min_vcpu": 16,
+  "stok_secure": "LOW",
+  "cuda_secure": [
+   "12.8",
+   "13.2"
+  ],
+  "dc_secure": [
+   "US-CA-2",
+   "US-GA-2",
+   "US-KS-2"
+  ],
+  "stok_community": "LOW",
+  "cuda_community": [
+   "12.8"
+  ],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA H100 PCIe",
+  "nama": "H100 PCIe",
+  "vram_gb": 80,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 1.99,
+   "secure": 2.89,
+   "serverless": 5.89
+  },
+  "maks_gpu": {
+   "community": 1,
+   "secure": 8
+  },
+  "pool": "ADA_80_PRO",
+  "min_ram": 251,
+  "min_vcpu": 16,
+  "stok_secure": "LOW",
+  "cuda_secure": [
+   "13.2"
+  ],
+  "dc_secure": [
+   "US-KS-2"
+  ],
+  "stok_community": "NONE",
+  "cuda_community": [],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA H200",
+  "nama": "H200 SXM",
+  "vram_gb": 141,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 3.59,
+   "secure": 5.29,
+   "serverless": 6.99
+  },
+  "maks_gpu": {
+   "community": 8,
+   "secure": 8
+  },
+  "pool": "HOPPER_141",
+  "min_ram": 188,
+  "min_vcpu": 12,
+  "stok_secure": "HIGH",
+  "cuda_secure": [
+   "13.2"
+  ],
+  "dc_secure": [
+   "AP-JP-1",
+   "CA-MTL-3",
+   "CA-MTL-4",
+   "EUR-IS-2",
+   "EUR-IS-4",
+   "EUR-IS-5",
+   "US-CA-2",
+   "US-CO-1",
+   "US-GA-2",
+   "US-NC-1",
+   "US-PA-1",
+   "US-TX-4"
+  ],
+  "stok_community": "LOW",
+  "cuda_community": [
+   "12.9"
+  ],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA H200 NVL",
+  "nama": "H200 NVL",
+  "vram_gb": 143,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 0.5,
+   "secure": 3.79
+  },
+  "maks_gpu": {
+   "community": 0,
+   "secure": 8
+  },
+  "pool": null,
+  "min_ram": 283,
+  "min_vcpu": 16,
+  "stok_secure": "LOW",
+  "cuda_secure": [
+   "13.2"
+  ],
+  "dc_secure": [
+   "US-MD-1"
+  ],
+  "stok_community": "NONE",
+  "cuda_community": [],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA L4",
+  "nama": "L4",
+  "vram_gb": 24,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 0.44,
+   "secure": 0.69,
+   "serverless": 0.75
+  },
+  "maks_gpu": {
+   "community": 1,
+   "secure": 8
+  },
+  "pool": "AMPERE_24",
+  "min_ram": 62,
+  "min_vcpu": 6,
+  "stok_secure": "MEDIUM",
+  "cuda_secure": [
+   "13.2"
+  ],
+  "dc_secure": [
+   "EU-RO-1",
+   "EUR-IS-1",
+   "EUR-IS-2",
+   "US-MO-2"
+  ],
+  "stok_community": "NONE",
+  "cuda_community": [],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA L40",
+  "nama": "L40",
+  "vram_gb": 48,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 0.69,
+   "secure": 0.82,
+   "serverless": 1.89
+  },
+  "maks_gpu": {
+   "community": 10,
+   "secure": 8
+  },
+  "pool": "ADA_48_PRO",
+  "min_ram": 250,
+  "min_vcpu": 16,
+  "stok_secure": "LOW",
+  "cuda_secure": [
+   "13.2"
+  ],
+  "dc_secure": [
+   "EUR-IS-2"
+  ],
+  "stok_community": "LOW",
+  "cuda_community": [
+   "12.4",
+   "12.8"
+  ],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA L40S",
+  "nama": "L40S",
+  "vram_gb": 48,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 0.79,
+   "secure": 1.09,
+   "serverless": 1.89
+  },
+  "maks_gpu": {
+   "community": 8,
+   "secure": 8
+  },
+  "pool": "ADA_48_PRO",
+  "min_ram": 62,
+  "min_vcpu": 16,
+  "stok_secure": "LOW",
+  "cuda_secure": [
+   "13.2"
+  ],
+  "dc_secure": [
+   "EU-NL-1",
+   "EUR-IS-1",
+   "EUR-IS-2",
+   "OC-AU-1",
+   "US-MO-1",
+   "US-TX-3",
+   "US-TX-4"
+  ],
+  "stok_community": "LOW",
+  "cuda_community": [
+   "12.4"
+  ],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA RTX 2000 Ada Generation",
+  "nama": "RTX 2000 Ada",
+  "vram_gb": 16,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 0.5,
+   "secure": 0.24,
+   "serverless": 0.58
+  },
+  "maks_gpu": {
+   "community": 0,
+   "secure": 8
+  },
+  "pool": "AMPERE_16",
+  "min_ram": 31,
+  "min_vcpu": 6,
+  "stok_secure": "LOW",
+  "cuda_secure": [
+   "13.2"
+  ],
+  "dc_secure": [
+   "EU-RO-1",
+   "EUR-IS-1"
+  ],
+  "stok_community": "NONE",
+  "cuda_community": [],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA RTX 4000 Ada Generation",
+  "nama": "RTX 4000 Ada",
+  "vram_gb": 20,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 0.2,
+   "secure": 0.28,
+   "serverless": 0.58
+  },
+  "maks_gpu": {
+   "community": 8,
+   "secure": 8
+  },
+  "pool": "AMPERE_16",
+  "min_ram": 50,
+  "min_vcpu": 9,
+  "stok_secure": "LOW",
+  "cuda_secure": [
+   "13.2"
+  ],
+  "dc_secure": [
+   "EU-RO-1"
+  ],
+  "stok_community": "LOW",
+  "cuda_community": [
+   "12.8"
+  ],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA RTX 5000 Ada Generation",
+  "nama": "RTX 5000 Ada",
+  "vram_gb": 32,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 0.49,
+   "secure": 0.83
+  },
+  "maks_gpu": {
+   "community": 4,
+   "secure": 0
+  },
+  "pool": null,
+  "min_ram": null,
+  "min_vcpu": null,
+  "stok_secure": "NONE",
+  "cuda_secure": [],
+  "dc_secure": [],
+  "stok_community": "LOW",
+  "cuda_community": [
+   "13.1"
+  ],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA RTX 6000 Ada Generation",
+  "nama": "RTX 6000 Ada",
+  "vram_gb": 48,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 0.74,
+   "secure": 1.09,
+   "serverless": 1.89
+  },
+  "maks_gpu": {
+   "community": 7,
+   "secure": 8
+  },
+  "pool": "ADA_48_PRO",
+  "min_ram": 62,
+  "min_vcpu": 16,
+  "stok_secure": "LOW",
+  "cuda_secure": [
+   "13.2"
+  ],
+  "dc_secure": [
+   "US-WA-1"
+  ],
+  "stok_community": "LOW",
+  "cuda_community": [
+   "12.4"
+  ],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA RTX A2000",
+  "nama": "RTX A2000",
+  "vram_gb": 6,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 0.12,
+   "secure": 0.5
+  },
+  "maks_gpu": {
+   "community": 4,
+   "secure": 0
+  },
+  "pool": null,
+  "min_ram": null,
+  "min_vcpu": null,
+  "stok_secure": "NONE",
+  "cuda_secure": [],
+  "dc_secure": [],
+  "stok_community": "NONE",
+  "cuda_community": [],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA RTX A4000",
+  "nama": "RTX A4000",
+  "vram_gb": 16,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 0.17,
+   "secure": 0.25,
+   "serverless": 0.58
+  },
+  "maks_gpu": {
+   "community": 8,
+   "secure": 10
+  },
+  "pool": "AMPERE_16",
+  "min_ram": null,
+  "min_vcpu": null,
+  "stok_secure": "NONE",
+  "cuda_secure": [],
+  "dc_secure": [],
+  "stok_community": "NONE",
+  "cuda_community": [],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA RTX A4500",
+  "nama": "RTX A4500",
+  "vram_gb": 20,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 0.19,
+   "secure": 0.25,
+   "serverless": 0.58
+  },
+  "maks_gpu": {
+   "community": 4,
+   "secure": 4
+  },
+  "pool": "AMPERE_16",
+  "min_ram": 30,
+  "min_vcpu": 10,
+  "stok_secure": "LOW",
+  "cuda_secure": [
+   "13.2"
+  ],
+  "dc_secure": [
+   "EU-RO-1"
+  ],
+  "stok_community": "LOW",
+  "cuda_community": [
+   "12.8",
+   "13.0"
+  ],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA RTX A5000",
+  "nama": "RTX A5000",
+  "vram_gb": 24,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 0.16,
+   "secure": 0.27,
+   "serverless": 0.75
+  },
+  "maks_gpu": {
+   "community": 10,
+   "secure": 10
+  },
+  "pool": "AMPERE_24",
+  "min_ram": 50,
+  "min_vcpu": 9,
+  "stok_secure": "LOW",
+  "cuda_secure": [
+   "13.2"
+  ],
+  "dc_secure": [
+   "EU-SE-1"
+  ],
+  "stok_community": "NONE",
+  "cuda_community": [],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA RTX A6000",
+  "nama": "RTX A6000",
+  "vram_gb": 48,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 0.33,
+   "secure": 0.69,
+   "serverless": 1.22
+  },
+  "maks_gpu": {
+   "community": 3,
+   "secure": 10
+  },
+  "pool": "AMPERE_48",
+  "min_ram": 62,
+  "min_vcpu": 16,
+  "stok_secure": "LOW",
+  "cuda_secure": [
+   "13.2"
+  ],
+  "dc_secure": [],
+  "stok_community": "NONE",
+  "cuda_community": [],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA RTX PRO 4000 Blackwell",
+  "nama": "RTX PRO 4000",
+  "vram_gb": 24,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 0.5,
+   "secure": 0.57
+  },
+  "maks_gpu": {
+   "community": 1,
+   "secure": 5
+  },
+  "pool": null,
+  "min_ram": 31,
+  "min_vcpu": 12,
+  "stok_secure": "LOW",
+  "cuda_secure": [
+   "13.2"
+  ],
+  "dc_secure": [
+   "EU-RO-1"
+  ],
+  "stok_community": "NONE",
+  "cuda_community": [],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA RTX PRO 4500 Blackwell",
+  "nama": "RTX PRO 4500",
+  "vram_gb": 32,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 0.34,
+   "secure": 0.72,
+   "serverless": 1.15
+  },
+  "maks_gpu": {
+   "community": 0,
+   "secure": 8
+  },
+  "pool": "BLACKWELL_32",
+  "min_ram": 30,
+  "min_vcpu": 8,
+  "stok_secure": "HIGH",
+  "cuda_secure": [
+   "13.2"
+  ],
+  "dc_secure": [
+   "EU-CZ-1",
+   "EU-RO-1",
+   "EUR-IS-1"
+  ],
+  "stok_community": "NONE",
+  "cuda_community": [],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+  "nama": "RTX PRO 4500 SE",
+  "vram_gb": 32,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 0.5,
+   "secure": 0.72,
+   "serverless": 1.15
+  },
+  "maks_gpu": {
+   "community": 0,
+   "secure": 8
+  },
+  "pool": "BLACKWELL_32",
+  "min_ram": 94,
+  "min_vcpu": 16,
+  "stok_secure": "LOW",
+  "cuda_secure": [
+   "13.2"
+  ],
+  "dc_secure": [
+   "US-KS-2"
+  ],
+  "stok_community": "NONE",
+  "cuda_community": [],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA RTX PRO 5000 Blackwell",
+  "nama": "RTX PRO 5000",
+  "vram_gb": 48,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 0.82,
+   "secure": 0.96
+  },
+  "maks_gpu": {
+   "community": 8,
+   "secure": 0
+  },
+  "pool": null,
+  "min_ram": null,
+  "min_vcpu": null,
+  "stok_secure": "NONE",
+  "cuda_secure": [],
+  "dc_secure": [],
+  "stok_community": "LOW",
+  "cuda_community": [
+   "13.2"
+  ],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "nama": "RTX PRO 6000 MaxQ",
+  "vram_gb": 96,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 1.64,
+   "secure": 0.5,
+   "serverless": 3.69
+  },
+  "maks_gpu": {
+   "community": 2,
+   "secure": 0
+  },
+  "pool": "BLACKWELL_96",
+  "min_ram": null,
+  "min_vcpu": null,
+  "stok_secure": "NONE",
+  "cuda_secure": [],
+  "dc_secure": [],
+  "stok_community": "NONE",
+  "cuda_community": [],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "nama": "RTX PRO 6000",
+  "vram_gb": 96,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 1.69,
+   "secure": 2.69,
+   "serverless": 3.69
+  },
+  "maks_gpu": {
+   "community": 8,
+   "secure": 9
+  },
+  "pool": "BLACKWELL_96",
+  "min_ram": 94,
+  "min_vcpu": 16,
+  "stok_secure": "HIGH",
+  "cuda_secure": [
+   "13.2"
+  ],
+  "dc_secure": [
+   "CA-MTL-3",
+   "EU-CZ-1",
+   "EU-NL-1",
+   "EU-RO-1",
+   "EUR-IS-1",
+   "EUR-IS-2",
+   "US-MO-2",
+   "US-NC-1",
+   "US-NC-2",
+   "US-NC-3",
+   "US-NE-1",
+   "US-PA-1"
+  ],
+  "stok_community": "NONE",
+  "cuda_community": [],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 1g.24gb",
+  "nama": "PRO 6000 MIG 24GB",
+  "vram_gb": 24,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 0.5,
+   "secure": 0.69,
+   "serverless": 0.75
+  },
+  "maks_gpu": {
+   "community": 0,
+   "secure": 32
+  },
+  "pool": "AMPERE_24",
+  "min_ram": 31,
+  "min_vcpu": 8,
+  "stok_secure": "LOW",
+  "cuda_secure": [
+   "13.2"
+  ],
+  "dc_secure": [
+   "EUR-IS-2"
+  ],
+  "stok_community": "NONE",
+  "cuda_community": [],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+  "nama": "PRO 6000 MIG 48GB",
+  "vram_gb": 48,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 1,
+   "secure": 1.39,
+   "serverless": 1.89
+  },
+  "maks_gpu": {
+   "community": 0,
+   "secure": 16
+  },
+  "pool": "ADA_48_PRO",
+  "min_ram": 62,
+  "min_vcpu": 16,
+  "stok_secure": "LOW",
+  "cuda_secure": [
+   "13.2"
+  ],
+  "dc_secure": [
+   "EUR-IS-2",
+   "US-PA-1"
+  ],
+  "stok_community": "NONE",
+  "cuda_community": [],
+  "dc_community": []
+ },
+ {
+  "id": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "nama": "RTX PRO 6000 WK",
+  "vram_gb": 96,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 1.69,
+   "secure": 2.79,
+   "serverless": 3.69
+  },
+  "maks_gpu": {
+   "community": 4,
+   "secure": 8
+  },
+  "pool": "BLACKWELL_96",
+  "min_ram": 109,
+  "min_vcpu": 16,
+  "stok_secure": "LOW",
+  "cuda_secure": [
+   "13.2"
+  ],
+  "dc_secure": [
+   "EU-CZ-1",
+   "EU-RO-1",
+   "EUR-IS-1"
+  ],
+  "stok_community": "NONE",
+  "cuda_community": [],
+  "dc_community": []
+ },
+ {
+  "id": "Tesla V100-SXM2-16GB",
+  "nama": "V100 SXM2",
+  "vram_gb": 16,
+  "pabrikan": "NVIDIA",
+  "harga": {
+   "community": 0.23,
+   "secure": 0
+  },
+  "maks_gpu": {
+   "community": 8,
+   "secure": 0
+  },
+  "pool": null,
+  "min_ram": null,
+  "min_vcpu": null,
+  "stok_secure": "NONE",
+  "cuda_secure": [],
+  "dc_secure": [],
+  "stok_community": "LOW",
+  "cuda_community": [
+   "12.4"
+  ],
+  "dc_community": []
+ },
+ {
+  "id": "unknown",
+  "nama": "unknown",
+  "vram_gb": 0,
+  "pabrikan": "UNKNOWN",
+  "harga": {
+   "community": 0,
+   "secure": 0
+  },
+  "maks_gpu": {
+   "community": 1,
+   "secure": 1
+  },
+  "pool": null,
+  "min_ram": null,
+  "min_vcpu": null,
+  "stok_secure": "NONE",
+  "cuda_secure": [],
+  "dc_secure": [],
+  "stok_community": "NONE",
+  "cuda_community": [],
+  "dc_community": []
+ }
+]
