@@ -112,3 +112,81 @@ YT-Motion `server/vastai.mjs`:
 - `sewa`, `aturManual`, `urutManual`: sewa dan pilihan manual.
 
 Tampilan: `public/js/gpucloud.mjs` (menu GPU Cloud, tab Vast.ai).
+
+## 8. Studio Animasi AI: jalur `video-ai-comfyui` dan `lora-karakter` (6 Des 2026)
+
+Ditambahkan Studio Animasi AI atas permintaan pemilik. Prinsip bagian 1 sama: urut dari biaya per hasil jadi, bukan harga per jam. Angka dan filter di bawah khusus dua jalur studio. Bagian 1-7 (YT-Motion) tidak diubah.
+
+### 8a. Angka untuk tabel bagian 2
+
+| Jalur | Berkas | pasang (menit, tanpa unduhan) | unduhGB | disk GB | kerja per klip |
+|---|---|---|---|---|---|
+| video AI (render) | `jalur/video-ai-comfyui.md` | 5 | 70 | 120 | `98 * 35,5 / min(TF, 120)` detik, atau angka terukur (8d) |
+| LoRA karakter | `jalur/lora-karakter.md` | 5 | ±130 (model ComfyUI 70 + model dasar bf16 58) | 200 | belum ada patokan Vast |
+
+- 98 detik = RTX 3090 (35,5 TFLOPS) untuk 1 klip 3 detik siap pakai: draft Wan 2.2 hangat 11,3 s + RIFE 20,2 s + upscale 51,4 s + 1/4 gambar kunci (60,1 s untuk 4 gambar). Benchmark RunPod Community, 6 Des 2026.
+- TF = `total_flops` dari katalog Vast (TFLOPS FP32), dibatasi 120 karena di atas itu tidak lebih cepat untuk kerja ini.
+- Disk LoRA 200 GB, bukan lebih kecil: model dasar ±58 GB + model ComfyUI ±70 GB (untuk menguji tiap checkpoint dengan skor wajah) + image dan ai-toolkit ±25 GB + cache dan checkpoint ±10 GB = ±165 GB. Disk penuh di tengah latih = biaya GPU hangus. Selisih harga disk 200 GB ±$0,03-0,05/jam.
+
+### 8b. Rumus studio (`core/vast.py`, `hitung_hpp`)
+
+```
+detik_klip   = 98 * 35,5 / min(TF, 120)          # atau 98 * faktor_terukur (8d)
+menit_pasang = menit_pasang_terukur(mesin)       # kalau mesin ini pernah dipakai
+             atau 5 + 70 * 8000 / max(internet_Mbps, 100) / 60
+biaya_pasang = harga_per_jam * menit_pasang / 60 + 70 * tarif_unduhan_per_GB
+hpp_klip     = harga_per_jam * detik_klip / 3600 + biaya_pasang / klip_per_sesi
+```
+
+- `klip_per_sesi` bawaan 10, bisa diubah pemilik di tab Vast.ai.
+- Beda dengan rumus bagian 2: studio tidak memakai denda keandalan. Sebagai gantinya keandalan minimum 0,99 di filter (ketetapan pemilik). Keduanya sah; pakai sesuai aplikasi.
+- Contoh katalog nyata 6 Des 2026 ±08.50 WIB, 10 klip per sesi: RTX 3090 Jepang $0,32/jam, unduhan gratis, 5.817 Mb/s = **$0,012/klip** (pasang $0,04). RTX 3090 Hungaria $0,22/jam = $0,020. RTX 4090 Washington $0,47/jam = $0,022. RTX 3090 Quebec $0,16/jam = $0,027 (termurah per jam, tapi tarif unduhan bikin mahal).
+
+### 8c. Filter studio (dua mode)
+
+Pemilik meminta dua mode yang bisa dipilih di tab Vast.ai:
+
+- **Otomatis (rekomendasi):** angka di tabel ini, tetap.
+- **Manual:** pemilik mengubah sendiri semua angka, termasuk centang datacenter. Filter manual tetap tersimpan saat kembali ke mode otomatis.
+
+| Filter | render (`video-ai-comfyui`) | LoRA (`lora-karakter`) | Kenapa |
+|---|---|---|---|
+| Host terverifikasi | ya | ya | sama dengan bagian 3 |
+| Hanya datacenter (`hosting_type = 1`) | tidak | tidak | mesin berlabel datacenter sedikit dan banyak yang menagih unduhan $0,026-0,039/GB (70 GB = $1,8-2,7 hanya unduhan) |
+| Keandalan min | 0,99 | 0,99 | ketetapan pemilik |
+| VRAM min (GB) | 24 | 80 | render: set model fp8. LoRA: bf16 penuh tanpa kuantisasi |
+| RAM min (GB) | 32 | 96 | ComfyUI memindah model ke RAM saat VRAM penuh; latih bf16 memuat model ±40 GB ke RAM |
+| Internet min (Mb/s) | 800 | 800 | 70 GB ±12 menit |
+| CUDA min | 12,8 | 12,8 | image `runpod/comfyui:cuda12.8` |
+| Disk sewa (GB) | 120 | 200 | pas kebutuhan (8a); hasil tidak menumpuk di server (8e) |
+| Harga maks ($/jam) | 0,6 | 4,0 | LoRA: H100/H200 Vast 6 Des 2026 $3,4-4,0/jam |
+| Tarif unduhan maks ($/GB) | 0,005 | 0,005 | 70-130 GB per sesi |
+| GPU yang boleh | RTX 3090, 3090 Ti, 4090, 5090, A5000, A6000, A40, L40, L40S, 4500/5000/6000 Ada, RTX PRO 4000/4500/5000/6000, A100 | H100 SXM/PCIE/NVL, H200, H200 NVL | render: Ampere ke atas saja (lihat 8f) |
+
+Selalu juga: `rentable`, `num_gpus: 1`, `direct_port_count >= 1`, `type: on-demand`. Studio mengambil 150 mesin termurah per jam dari API, menghitung HPP, lalu mengurutkan ulang.
+
+### 8d. Belajar dari render nyata (wajib, permintaan pemilik)
+
+Pemilik: pembelajaran wajib jalan terus supaya biaya dan HPP produksi turun.
+
+- Tiap job ComfyUI yang selesai di mesin nyata dicatat: GPU, template, detik, dingin/hangat. Job pertama tiap template per sesi = dingin (masih memuat model) dan tidak dipakai menghitung.
+- `faktor(GPU)` = median `detik_terukur / detik_RTX3090` per template. Begitu ada data, `detik_klip = 98 * faktor` menggantikan perkiraan TFLOPS. Daftar mesin menulis "terukur N job" atau "perkiraan".
+- Lama pasang nyata dicatat per mesin (dari sewa sampai model siap). Mesin yang sama berikutnya memakai angka itu.
+- Mesin yang lambat, menipu, atau gagal boot/pasang dilewati 7 hari (per `machine_id`, bukan per jenis GPU).
+- Implementasi: `core/belajar.py`, data `data/gpu/hpp_belajar.jsonl` (tanpa IP atau kunci).
+
+### 8e. Hemat biaya pasang dan disk
+
+- **Minimum antrean:** GPU render produksi baru boleh menyala kalau shot siap render >= angka pengaturan (bawaan 3, pemilik bisa isi 2, 5, dst; 0 atau 1 = mati). Supaya biaya pasang tidak dibayar untuk 1 shot. Skrip uji dan latih LoRA tidak terkena.
+- **Unduh lalu hapus satu per satu:** tiap gambar/video yang selesai langsung diunduh ke PC, lalu file itu dihapus dari folder output server (`rm` lewat SSH) setelah ukurannya di PC > 0. Bisa dimatikan. Disk server tidak menumpuk, jadi disk sewa cukup kecil.
+
+### 8f. Temuan katalog dan API (Studio Animasi AI, 6 Des 2026)
+
+- `GET /api/v0/instances/` (daftar) sekarang dibalas **410: deprecated, pakai `/api/v1/instances/`**. Jawaban v1: `{"instances": [...], "next_token": ...}`. `GET /api/v0/instances/{id}/` (satu mesin), `PUT /asks/{id}/`, `POST /bundles/`, `POST /ssh/`, `GET /users/current/` masih jalan di v0.
+- `gpu_ram` dan `cpu_ram` di `/bundles/` dalam MB (filter VRAM 24 GB = `gpu_ram >= 24000`). Filter `datacenter` tidak ada; pakai `hosting_type: {eq: 1}`.
+- `dph_total` mesin yang sudah disewa (dari `/instances/`) sudah termasuk disk yang diminta: RTX PRO 4000 iklan $0,217 jadi $0,269/jam dengan disk 120 GB.
+- Kartu yang harus dibuang dari jalur video AI walau VRAM cukup: **GB10** (CPU ARM, image ComfyUI x86 tidak jalan), **CMP 170HX** (kartu tambang), **Tesla V100 / Quadro RTX** (tanpa bf16, lambat).
+- Penawaran bisa hilang dalam hitungan detik. Setelah menyewa, ambil harga nyata dari `GET /instances/{id}/`, jangan dari daftar.
+- Satu sewa sebelum `/ssh/` didaftarkan tidak bisa di-SSH; daftarkan kunci dulu (`POST /ssh/` sekali per akun).
+
+Rujukan implementasi: Studio Animasi AI `core/vast.py` (filter, `hitung_hpp`, `cari`), `core/belajar.py`, `core/gpu.py` (`nyalakan_vast`, `hapus_hasil`, `antrean_render`), tab dashboard `app/templates/vast.html`.
