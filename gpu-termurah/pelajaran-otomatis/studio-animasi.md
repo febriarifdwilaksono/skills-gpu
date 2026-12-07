@@ -57,3 +57,11 @@ Ditulis otomatis tiap sesi GPU selesai (`core/skills_gpu.py` di Studio Animasi A
 - **Kesalahan:** menipu: GPU lambat 43.2 TFLOPS, seharusnya ±91.6 (throttle/berbagi)
 - **Larangan:** host L40S di Texas, US (Vast.ai) dilewati 7 hari oleh studio; agen lain sebaiknya ikut melewati.
 - Biaya sesi $0.011, alasan berhenti: host menipu: GPU lambat 43.2 TFLOPS, seharusnya ±91.6 (throttle/berbagi).
+
+<!-- jalur: lora-karakter -->
+## 2026-12-07 18:14 WIB · RTX 6000Ada · Vast.ai · $0.807/jam · Japan, JP
+
+- Host: NVIDIA RTX 6000 Ada Generation, VRAM 48 GB, RAM 180.8 GB, 32.3 TFLOPS fp32 terukur, unduh 41 MB/s, CUDA 13.2.
+- **Kesalahan:** menipu: GPU lambat 32.3 TFLOPS, seharusnya ±91.1 (throttle/berbagi)
+- **Larangan:** host RTX 6000Ada di Japan, JP (Vast.ai) dilewati 7 hari oleh studio; agen lain sebaiknya ikut melewati.
+- Biaya sesi $0.041, alasan berhenti: host menipu: GPU lambat 32.3 TFLOPS, seharusnya ±91.1 (throttle/berbagi).
