@@ -65,3 +65,10 @@ Ditulis otomatis tiap sesi GPU selesai (`core/skills_gpu.py` di Studio Animasi A
 - **Kesalahan:** menipu: GPU lambat 32.3 TFLOPS, seharusnya ±91.1 (throttle/berbagi)
 - **Larangan:** host RTX 6000Ada di Japan, JP (Vast.ai) dilewati 7 hari oleh studio; agen lain sebaiknya ikut melewati.
 - Biaya sesi $0.041, alasan berhenti: host menipu: GPU lambat 32.3 TFLOPS, seharusnya ±91.1 (throttle/berbagi).
+
+<!-- jalur: lora-karakter -->
+## 2026-12-07 18:05 WIB · RTX A6000 · Vast.ai · $0.613/jam · Virginia, US
+
+- Host: NVIDIA RTX A6000, VRAM 48 GB, RAM 241.7 GB, 24.3 TFLOPS fp32 terukur, unduh 69 MB/s, CUDA .
+- Pasang model sampai siap: 8.5 menit.
+- Biaya sesi $0.527, alasan berhenti: Ebi: A6000 terlalu lambat, pindah GPU lebih cepat.
