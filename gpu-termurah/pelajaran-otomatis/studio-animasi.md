@@ -41,3 +41,11 @@ Ditulis otomatis tiap sesi GPU selesai (`core/skills_gpu.py` di Studio Animasi A
 - Persiapan sebelum langkah pertama (unduh model bf16 ±58 GB ke /workspace disk jaringan + cache latent/teks): **32 menit**.
 - Variasi baju dataset dengan Qwen edit: hanya 4 dari 22 foto lolos cek wajah (DINOv2 >= 0,85); close-up paling sering gagal.
 - Pelajaran: perkiraan biaya latih LoRA harus dari s/langkah terukur, bukan dari faktor GPU render. Pengaman proyeksi biaya di langkah 15 menghentikan sesi di $1,87.
+
+<!-- jalur: lora-karakter -->
+## 2026-12-07 17:30 WIB · L40S · Vast.ai · $0.959/jam · Finland, FI
+
+- Host: NVIDIA L40S, VRAM 45 GB, RAM 342.0 GB, 42.0 TFLOPS fp32 terukur, unduh 103 MB/s, CUDA .
+- **Kesalahan:** menipu: GPU lambat 42.0 TFLOPS, seharusnya ±91.6 (throttle/berbagi)
+- **Larangan:** host L40S di Finland, FI (Vast.ai) dilewati 7 hari oleh studio; agen lain sebaiknya ikut melewati.
+- Biaya sesi $0.017, alasan berhenti: host menipu: GPU lambat 42.0 TFLOPS, seharusnya ±91.6 (throttle/berbagi).
