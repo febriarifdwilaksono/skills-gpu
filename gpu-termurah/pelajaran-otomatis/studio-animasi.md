@@ -49,3 +49,11 @@ Ditulis otomatis tiap sesi GPU selesai (`core/skills_gpu.py` di Studio Animasi A
 - **Kesalahan:** menipu: GPU lambat 42.0 TFLOPS, seharusnya ±91.6 (throttle/berbagi)
 - **Larangan:** host L40S di Finland, FI (Vast.ai) dilewati 7 hari oleh studio; agen lain sebaiknya ikut melewati.
 - Biaya sesi $0.017, alasan berhenti: host menipu: GPU lambat 42.0 TFLOPS, seharusnya ±91.6 (throttle/berbagi).
+
+<!-- jalur: lora-karakter -->
+## 2026-12-07 18:05 WIB · L40S · Vast.ai · $0.842/jam · Texas, US
+
+- Host: NVIDIA L40S, VRAM 45 GB, RAM 241.7 GB, 43.2 TFLOPS fp32 terukur, unduh 102 MB/s, CUDA 13.2.
+- **Kesalahan:** menipu: GPU lambat 43.2 TFLOPS, seharusnya ±91.6 (throttle/berbagi)
+- **Larangan:** host L40S di Texas, US (Vast.ai) dilewati 7 hari oleh studio; agen lain sebaiknya ikut melewati.
+- Biaya sesi $0.011, alasan berhenti: host menipu: GPU lambat 43.2 TFLOPS, seharusnya ±91.6 (throttle/berbagi).
