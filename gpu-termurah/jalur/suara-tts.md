@@ -39,3 +39,26 @@ Rumus umum dan filter lengkap: [../vastai.md](../vastai.md). Angka jalur ini:
 - Menit narasi per video nyata ±1,2 (13 menit untuk 11 klip). Isi batch perkiraan 30; saat batch jalan dipakai isi dan menit narasi batch nyata.
 - Filter: VRAM >= 16 GB, Ampere ke atas (`compute_cap >= 800`), CPU >= 6 inti, CUDA >= 12,8, keandalan >= 0,98, harga <= $0,6/jam, internet >= 300 Mb/s, tarif unduhan <= $0,05/GB, tersedia >= 3 jam, tolak CN.
 - Karena kerja per klip kecil (±0,2-0,4 menit), **tarif unduhan dan internet host paling menentukan.** Katalog 6 Des: RTX 4060 Ti $0,144/jam (tarif $0,0039/GB) = $0,0033/klip; RTX 4080S $0,257/jam (tarif $0,001/GB, 812 Mb/s) = $0,0022/klip.
+
+### Penjaga suara (YT-Motion, 8 Des 2026)
+
+GPU termurah tidak ada artinya kalau suara narator berubah. Klip yang suaranya lain harus dibuat ulang, dan itu menambah HPP.
+
+- **Kunci versi model dan mesin.**
+  - VoxCPM2 diunduh dengan revisi tetap: `resolve/<sha>/` dan `snapshot_download(revision=...)`. Sha yang dipakai `7936080b41163874f38610f46f438e2c0757f9fd` (9 Nov 2026).
+  - `nano-vllm-voxcpm==2.0.5`, `voxcpm==2.0.3`, torch 2.8.0.
+  - Tanpa kunci (`resolve/main`), pembaruan model dari pembuatnya diam-diam mengganti suara semua video berikutnya.
+- **Pembanding suara tidak boleh nilai tengah video itu sendiri.** Kalau seluruh video bergeser, nilai tengahnya ikut bergeser. Pakai sidik tetap per profil: rekaman contoh, ditambah video yang sudah lolos.
+- **Nada (f0) dan zero-crossing tidak cukup.** Dua pria bernada mirip lolos. Rata-rata MFCC juga terlalu kasar: jarak kalimat ke contohnya sendiri 0,02-0,17, padahal jarak antar suara berbeda bisa hanya 0,03.
+- **Pengenal pembicara ECAPA-TDNN (SpeechBrain `spkrec-ecapa-voxceleb`) tajam dan jalan di CPU PC (±0,3-0,4 detik per klip), jadi tanpa biaya GPU.** Kalibrasi kosinus dari 18 suara contoh dan rekaman VoxCPM2 nyata:
+  - Kalimat vs contoh profilnya sendiri: 0,58-0,87. Contohnya hanya 3-5 detik.
+  - Kalimat vs nilai tengah videonya, kalau satu suara: 0,918-0,961.
+  - Video yang tercampur dua profil: 0,70-0,83 vs nilai tengah, dan antar kalimat paling rendah 0,22. Kasus nyata ini ketahuan.
+  - Antar profil berbeda: median 0,29. Profil "kembar" (pembicara sama, gaya beda) sampai 0,92.
+  - Ambang dipakai: kalimat vs profil >= 0,55, kalimat vs tengah video >= 0,85, tengah video vs profil >= 0,70, tengah video vs riwayat >= 0,80. Kalimat < 1,5 detik tidak dinilai sendiri.
+- **Urutan hemat.**
+  1. Sidik pilihan seed pertama.
+  2. Calon seed lain hanya untuk kalimat yang bermasalah.
+  3. Gagal: buat ulang dengan seed baru, maksimal 2 kali, di batch berikutnya.
+  4. Lalu tahan video dengan peringatan. Jangan tayang dengan suara beda.
+- Model ECAPA juga dikunci revisinya (`0f99f2d0ebe89ac095bcc5903c4dd8f72b367286`) supaya penjaganya sendiri tidak berubah.

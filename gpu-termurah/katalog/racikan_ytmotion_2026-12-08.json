@@ -1,0 +1,870 @@
+{
+ "sumber": "YT-Motion (racikan sendiri), 8 Des 2026. Ditambahkan, bukan pengganti spek_cpu.json/spek_gpu.json Studio.",
+ "cara_kelas_cpu": "kelas = (st/2600)^2 bila st<=2600 (EPYC 7443P = 1), di atasnya st/2600 dibatasi 1,25, paling rendah 0,35. st = perkiraan PassMark single-thread +-10%. Dikalibrasi data render Blender nyata: 7443P 137-150 bingkai/menit, Zen2/Xeon lama 65-78 (x0,50-0,55); rumus memberi Zen2 0,56-0,62.",
+ "pakai_untuk": "render Blender/Chrome yang dibatasi CPU host (GPU terpakai <50%). Kerja Blender per video = bingkai / min(13,7 x min(vCPU,10) x kelas, 330 x skorBlender/8000).",
+ "cpu": {
+  "12th Gen Core™ i7-12700K": {
+   "kunci": "i7-12700k",
+   "arsitektur": "alder",
+   "st": 3900,
+   "kelas": 1.25,
+   "arm": false
+  },
+  "AMD EPYC 7302 16-Core Processor": {
+   "kunci": "epyc 7302",
+   "arsitektur": "zen2",
+   "st": 2050,
+   "kelas": 0.622,
+   "arm": false
+  },
+  "AMD EPYC 7343 16-Core Processor": {
+   "kunci": "epyc 7343",
+   "arsitektur": "zen3",
+   "st": 2550,
+   "kelas": 0.962,
+   "arm": false
+  },
+  "AMD EPYC 7352 24-Core Processor": {
+   "kunci": "epyc 7352",
+   "arsitektur": "zen2",
+   "st": 2000,
+   "kelas": 0.592,
+   "arm": false
+  },
+  "AMD EPYC 7402 24-Core Processor": {
+   "kunci": "epyc 7402",
+   "arsitektur": "zen2",
+   "st": 2050,
+   "kelas": 0.622,
+   "arm": false
+  },
+  "AMD EPYC 7402P 24-Core Processor": {
+   "kunci": "epyc 7402p",
+   "arsitektur": "zen2",
+   "st": 2050,
+   "kelas": 0.622,
+   "arm": false
+  },
+  "AMD EPYC 7413 24-Core Processor": {
+   "kunci": "epyc 7413",
+   "arsitektur": "zen3",
+   "st": 2500,
+   "kelas": 0.925,
+   "arm": false
+  },
+  "AMD EPYC 7452 32-Core Processor": {
+   "kunci": "epyc 7452",
+   "arsitektur": "zen2",
+   "st": 1950,
+   "kelas": 0.563,
+   "arm": false
+  },
+  "AMD EPYC 7502 32-Core Processor": {
+   "kunci": "epyc 7502",
+   "arsitektur": "zen2",
+   "st": 2000,
+   "kelas": 0.592,
+   "arm": false
+  },
+  "AMD EPYC 7513 32-Core Processor": {
+   "kunci": "epyc 7513",
+   "arsitektur": "zen3",
+   "st": 2500,
+   "kelas": 0.925,
+   "arm": false
+  },
+  "AMD EPYC 7532 32-Core Processor": {
+   "kunci": "epyc 7532",
+   "arsitektur": "zen2",
+   "st": 2100,
+   "kelas": 0.652,
+   "arm": false
+  },
+  "AMD EPYC 7542 32-Core Processor": {
+   "kunci": "epyc 7542",
+   "arsitektur": "zen2",
+   "st": 2150,
+   "kelas": 0.684,
+   "arm": false
+  },
+  "AMD EPYC 7543 32-Core Processor": {
+   "kunci": "epyc 7543",
+   "arsitektur": "zen3",
+   "st": 2650,
+   "kelas": 1.019,
+   "arm": false
+  },
+  "AMD EPYC 7543P 32-Core Processor": {
+   "kunci": "epyc 7543p",
+   "arsitektur": "zen3",
+   "st": 2650,
+   "kelas": 1.019,
+   "arm": false
+  },
+  "AMD EPYC 7551P 32-Core Processor": {
+   "kunci": "epyc 7551p",
+   "arsitektur": "zen1",
+   "st": 1500,
+   "kelas": 0.35,
+   "arm": false
+  },
+  "AMD EPYC 75F3 32-Core Processor": {
+   "kunci": "epyc 75f3",
+   "arsitektur": "zen3",
+   "st": 2900,
+   "kelas": 1.115,
+   "arm": false
+  },
+  "AMD EPYC 7642 48-Core Processor": {
+   "kunci": "epyc 7642",
+   "arsitektur": "zen2",
+   "st": 2000,
+   "kelas": 0.592,
+   "arm": false
+  },
+  "AMD EPYC 7662 64-Core Processor": {
+   "kunci": "epyc 7662",
+   "arsitektur": "zen2",
+   "st": 1900,
+   "kelas": 0.534,
+   "arm": false
+  },
+  "AMD EPYC 7663 56-Core Processor": {
+   "kunci": "epyc 7663",
+   "arsitektur": "zen3",
+   "st": 2300,
+   "kelas": 0.783,
+   "arm": false
+  },
+  "AMD EPYC 7702 64-Core Processor": {
+   "kunci": "epyc 7702",
+   "arsitektur": "zen2",
+   "st": 1850,
+   "kelas": 0.506,
+   "arm": false
+  },
+  "AMD EPYC 7713 64-Core Processor": {
+   "kunci": "epyc 7713",
+   "arsitektur": "zen3",
+   "st": 2350,
+   "kelas": 0.817,
+   "arm": false
+  },
+  "AMD EPYC 7713P 64-Core Processor": {
+   "kunci": "epyc 7713p",
+   "arsitektur": "zen3",
+   "st": 2350,
+   "kelas": 0.817,
+   "arm": false
+  },
+  "AMD EPYC 7742 64-Core Processor": {
+   "kunci": "epyc 7742",
+   "arsitektur": "zen2",
+   "st": 1950,
+   "kelas": 0.563,
+   "arm": false
+  },
+  "AMD EPYC 7763 64-Core Processor": {
+   "kunci": "epyc 7763",
+   "arsitektur": "zen3",
+   "st": 2400,
+   "kelas": 0.852,
+   "arm": false
+  },
+  "AMD EPYC 7B12 64-Core Processor": {
+   "kunci": "epyc 7b12",
+   "arsitektur": "zen2",
+   "st": 1950,
+   "kelas": 0.563,
+   "arm": false
+  },
+  "AMD EPYC 7B13 64-Core Processor": {
+   "kunci": "epyc 7b13",
+   "arsitektur": "zen3",
+   "st": 2350,
+   "kelas": 0.817,
+   "arm": false
+  },
+  "AMD EPYC 7D12 32-Core Processor": {
+   "kunci": "epyc 7d12",
+   "arsitektur": "zen2",
+   "st": 1900,
+   "kelas": 0.534,
+   "arm": false
+  },
+  "AMD EPYC 7K62 48-Core Processor": {
+   "kunci": "epyc 7k62",
+   "arsitektur": "zen2",
+   "st": 1950,
+   "kelas": 0.563,
+   "arm": false
+  },
+  "AMD EPYC 7R13 48-Core Processor": {
+   "kunci": "epyc 7r13",
+   "arsitektur": "zen3",
+   "st": 2400,
+   "kelas": 0.852,
+   "arm": false
+  },
+  "AMD EPYC 7V12 64-Core Processor": {
+   "kunci": "epyc 7v12",
+   "arsitektur": "zen2",
+   "st": 1950,
+   "kelas": 0.563,
+   "arm": false
+  },
+  "AMD EPYC 7V13 64-Core Processor": {
+   "kunci": "epyc 7v13",
+   "arsitektur": "zen3",
+   "st": 2400,
+   "kelas": 0.852,
+   "arm": false
+  },
+  "AMD EPYC 7Y83 64-Core Processor": {
+   "kunci": "epyc 7y83",
+   "arsitektur": "zen3",
+   "st": 2300,
+   "kelas": 0.783,
+   "arm": false
+  },
+  "AMD EPYC 9124 16-Core Processor": {
+   "kunci": "epyc 9124",
+   "arsitektur": "zen4",
+   "st": 2800,
+   "kelas": 1.077,
+   "arm": false
+  },
+  "AMD EPYC 9255 24-Core Processor": {
+   "kunci": "epyc 9255",
+   "arsitektur": "zen5",
+   "st": 3300,
+   "kelas": 1.25,
+   "arm": false
+  },
+  "AMD EPYC 9354 32-Core Processor": {
+   "kunci": "epyc 9354",
+   "arsitektur": "zen4",
+   "st": 3000,
+   "kelas": 1.154,
+   "arm": false
+  },
+  "AMD EPYC 9355 32-Core Processor": {
+   "kunci": "epyc 9355",
+   "arsitektur": "zen5",
+   "st": 3400,
+   "kelas": 1.25,
+   "arm": false
+  },
+  "AMD EPYC 9455 48-Core Processor": {
+   "kunci": "epyc 9455",
+   "arsitektur": "zen5",
+   "st": 3300,
+   "kelas": 1.25,
+   "arm": false
+  },
+  "AMD EPYC 9474F 48-Core Processor": {
+   "kunci": "epyc 9474f",
+   "arsitektur": "zen4",
+   "st": 3300,
+   "kelas": 1.25,
+   "arm": false
+  },
+  "AMD EPYC 9534 64-Core Processor": {
+   "kunci": "epyc 9534",
+   "arsitektur": "zen4",
+   "st": 2800,
+   "kelas": 1.077,
+   "arm": false
+  },
+  "AMD EPYC 9554 64-Core Processor": {
+   "kunci": "epyc 9554",
+   "arsitektur": "zen4",
+   "st": 2900,
+   "kelas": 1.115,
+   "arm": false
+  },
+  "AMD EPYC 9555 64-Core Processor": {
+   "kunci": "epyc 9555",
+   "arsitektur": "zen5",
+   "st": 3300,
+   "kelas": 1.25,
+   "arm": false
+  },
+  "AMD EPYC 9575F 64-Core Processor": {
+   "kunci": "epyc 9575f",
+   "arsitektur": "zen5",
+   "st": 3800,
+   "kelas": 1.25,
+   "arm": false
+  },
+  "AMD EPYC 9654 96-Core Processor": {
+   "kunci": "epyc 9654",
+   "arsitektur": "zen4",
+   "st": 2800,
+   "kelas": 1.077,
+   "arm": false
+  },
+  "AMD EPYC 9655 96-Core Processor": {
+   "kunci": "epyc 9655",
+   "arsitektur": "zen5",
+   "st": 3300,
+   "kelas": 1.25,
+   "arm": false
+  },
+  "AMD EPYC 9684X 96-Core Processor": {
+   "kunci": "epyc 9684x",
+   "arsitektur": "zen4",
+   "st": 2700,
+   "kelas": 1.038,
+   "arm": false
+  },
+  "AMD EPYC 9754 128-Core Processor": {
+   "kunci": "epyc 9754",
+   "arsitektur": "zen4c",
+   "st": 2600,
+   "kelas": 1,
+   "arm": false
+  },
+  "AMD EPYC 9755 128-Core Processor": {
+   "kunci": "epyc 9755",
+   "arsitektur": "zen5",
+   "st": 3200,
+   "kelas": 1.231,
+   "arm": false
+  },
+  "AMD EPYC 9B14 96-Core Processor": {
+   "kunci": "epyc 9b14",
+   "arsitektur": "zen4",
+   "st": 2800,
+   "kelas": 1.077,
+   "arm": false
+  },
+  "AMD EPYC 9J14 96-Core Processor": {
+   "kunci": "epyc 9j14",
+   "arsitektur": "zen4",
+   "st": 2800,
+   "kelas": 1.077,
+   "arm": false
+  },
+  "AMD EPYC 9K84 96-Core Processor": {
+   "kunci": "epyc 9k84",
+   "arsitektur": "zen4",
+   "st": 2800,
+   "kelas": 1.077,
+   "arm": false
+  },
+  "AMD EPYC 9R14 96-Core Processor": {
+   "kunci": "epyc 9r14",
+   "arsitektur": "zen4",
+   "st": 2800,
+   "kelas": 1.077,
+   "arm": false
+  },
+  "AMD EPYC 9V74 80-Core Processor": {
+   "kunci": "epyc 9v74",
+   "arsitektur": "zen4",
+   "st": 2700,
+   "kelas": 1.038,
+   "arm": false
+  },
+  "AMD Ryzen 5 5600X 6-Core Processor": {
+   "kunci": "ryzen 5 5600x",
+   "arsitektur": "zen3",
+   "st": 3350,
+   "kelas": 1.25,
+   "arm": false
+  },
+  "AMD Ryzen 7 5800X 8-Core Processor": {
+   "kunci": "ryzen 7 5800x",
+   "arsitektur": "zen3",
+   "st": 3450,
+   "kelas": 1.25,
+   "arm": false
+  },
+  "AMD Ryzen 7 7800X3D 8-Core Processor": {
+   "kunci": "ryzen 7 7800x3d",
+   "arsitektur": "zen4",
+   "st": 3750,
+   "kelas": 1.25,
+   "arm": false
+  },
+  "AMD Ryzen 9 5900XT 16-Core Processor": {
+   "kunci": "ryzen 9 5900xt",
+   "arsitektur": "zen3",
+   "st": 3500,
+   "kelas": 1.25,
+   "arm": false
+  },
+  "AMD Ryzen 9 7900X 12-Core Processor": {
+   "kunci": "ryzen 9 7900x",
+   "arsitektur": "zen4",
+   "st": 4200,
+   "kelas": 1.25,
+   "arm": false
+  },
+  "AMD Ryzen 9 7950X3D 16-Core Processor": {
+   "kunci": "ryzen 9 7950x3d",
+   "arsitektur": "zen4",
+   "st": 4200,
+   "kelas": 1.25,
+   "arm": false
+  },
+  "AMD Ryzen 9 9950X 16-Core Processor": {
+   "kunci": "ryzen 9 9950x",
+   "arsitektur": "zen5",
+   "st": 4700,
+   "kelas": 1.25,
+   "arm": false
+  },
+  "AMD Ryzen 9 9950X3D 16-Core Processor": {
+   "kunci": "ryzen 9 9950x3d",
+   "arsitektur": "zen5",
+   "st": 4650,
+   "kelas": 1.25,
+   "arm": false
+  },
+  "AMD Ryzen Threadripper 9960X 24-Cores": {
+   "kunci": "threadripper 9960x",
+   "arsitektur": "zen5",
+   "st": 4400,
+   "kelas": 1.25,
+   "arm": false
+  },
+  "AMD Ryzen Threadripper PRO 3955WX 16-Cores": {
+   "kunci": "threadripper pro 3955wx",
+   "arsitektur": "zen2",
+   "st": 2700,
+   "kelas": 1.038,
+   "arm": false
+  },
+  "AMD Ryzen Threadripper PRO 3995WX 64-Cores": {
+   "kunci": "threadripper pro 3995wx",
+   "arsitektur": "zen2",
+   "st": 2550,
+   "kelas": 0.962,
+   "arm": false
+  },
+  "AMD Ryzen Threadripper PRO 5945WX 12-Cores": {
+   "kunci": "threadripper pro 5945wx",
+   "arsitektur": "zen3",
+   "st": 3300,
+   "kelas": 1.25,
+   "arm": false
+  },
+  "AMD Ryzen Threadripper PRO 5955WX 16-Cores": {
+   "kunci": "threadripper pro 5955wx",
+   "arsitektur": "zen3",
+   "st": 3350,
+   "kelas": 1.25,
+   "arm": false
+  },
+  "AMD Ryzen Threadripper PRO 7955WX 16-Cores": {
+   "kunci": "threadripper pro 7955wx",
+   "arsitektur": "zen4",
+   "st": 3900,
+   "kelas": 1.25,
+   "arm": false
+  },
+  "AMD Ryzen Threadripper PRO 7975WX 32-Cores": {
+   "kunci": "threadripper pro 7975wx",
+   "arsitektur": "zen4",
+   "st": 3900,
+   "kelas": 1.25,
+   "arm": false
+  },
+  "AMD Ryzen Threadripper PRO 9975WX 32-Cores": {
+   "kunci": "threadripper pro 9975wx",
+   "arsitektur": "zen5",
+   "st": 4300,
+   "kelas": 1.25,
+   "arm": false
+  },
+  "AMD EPYC 7282 16-Core Processor": {
+   "kunci": "epyc 7282",
+   "arsitektur": "zen2",
+   "st": 1950,
+   "kelas": 0.563,
+   "arm": false
+  },
+  "AMD EPYC 7443P 24-Core Processor": {
+   "kunci": "epyc 7443p",
+   "arsitektur": "zen3",
+   "st": 2600,
+   "kelas": 1,
+   "arm": false
+  },
+  "Core™ Ultra 5 245K": {
+   "kunci": "ultra 5 245k",
+   "arsitektur": "arrow",
+   "st": 4300,
+   "kelas": 1.25,
+   "arm": false
+  },
+  "Core™ i5-14600KF": {
+   "kunci": "i5-14600kf",
+   "arsitektur": "raptor",
+   "st": 4200,
+   "kelas": 1.25,
+   "arm": false
+  },
+  "Cortex-A725": {
+   "kunci": "cortex-a725",
+   "arsitektur": "arm",
+   "st": null,
+   "kelas": 0.8,
+   "arm": true
+  },
+  "Neoverse-V2": {
+   "kunci": "neoverse-v2",
+   "arsitektur": "arm",
+   "st": null,
+   "kelas": 0.8,
+   "arm": true
+  },
+  "XEON® GOLD 6530": {
+   "kunci": "gold 6530",
+   "arsitektur": "emerald",
+   "st": 2500,
+   "kelas": 0.925,
+   "arm": false
+  },
+  "XEON® PLATINUM 8558": {
+   "kunci": "platinum 8558",
+   "arsitektur": "emerald",
+   "st": 2500,
+   "kelas": 0.925,
+   "arm": false
+  },
+  "XEON® PLATINUM 8562Y+": {
+   "kunci": "platinum 8562y+",
+   "arsitektur": "emerald",
+   "st": 2800,
+   "kelas": 1.077,
+   "arm": false
+  },
+  "XEON® PLATINUM 8568Y+": {
+   "kunci": "platinum 8568y+",
+   "arsitektur": "emerald",
+   "st": 2700,
+   "kelas": 1.038,
+   "arm": false
+  },
+  "XEON® PLATINUM 8570": {
+   "kunci": "platinum 8570",
+   "arsitektur": "emerald",
+   "st": 2600,
+   "kelas": 1,
+   "arm": false
+  },
+  "XEON® PLATINUM 8580": {
+   "kunci": "platinum 8580",
+   "arsitektur": "emerald",
+   "st": 2600,
+   "kelas": 1,
+   "arm": false
+  },
+  "XEON® PLATINUM 8592+": {
+   "kunci": "platinum 8592+",
+   "arsitektur": "emerald",
+   "st": 2600,
+   "kelas": 1,
+   "arm": false
+  },
+  "Xeon® 6776P": {
+   "kunci": "xeon 6776p",
+   "arsitektur": "granite",
+   "st": 2900,
+   "kelas": 1.115,
+   "arm": false
+  },
+  "Xeon® E5-2673 v4": {
+   "kunci": "e5-2673 v4",
+   "arsitektur": "broadwell",
+   "st": 1700,
+   "kelas": 0.428,
+   "arm": false
+  },
+  "Xeon® E5-2680 v3": {
+   "kunci": "e5-2680 v3",
+   "arsitektur": "haswell",
+   "st": 1700,
+   "kelas": 0.428,
+   "arm": false
+  },
+  "Xeon® E5-2680 v4": {
+   "kunci": "e5-2680 v4",
+   "arsitektur": "broadwell",
+   "st": 1750,
+   "kelas": 0.453,
+   "arm": false
+  },
+  "Xeon® E5-2683 v4": {
+   "kunci": "e5-2683 v4",
+   "arsitektur": "broadwell",
+   "st": 1650,
+   "kelas": 0.403,
+   "arm": false
+  },
+  "Xeon® E5-2690 v3": {
+   "kunci": "e5-2690 v3",
+   "arsitektur": "haswell",
+   "st": 1850,
+   "kelas": 0.506,
+   "arm": false
+  },
+  "Xeon® E5-2697A v4": {
+   "kunci": "e5-2697a v4",
+   "arsitektur": "broadwell",
+   "st": 1850,
+   "kelas": 0.506,
+   "arm": false
+  },
+  "Xeon® Gold 6133": {
+   "kunci": "gold 6133",
+   "arsitektur": "skylake",
+   "st": 1900,
+   "kelas": 0.534,
+   "arm": false
+  },
+  "Xeon® Gold 6154": {
+   "kunci": "gold 6154",
+   "arsitektur": "skylake",
+   "st": 2100,
+   "kelas": 0.652,
+   "arm": false
+  },
+  "Xeon® Gold 6226": {
+   "kunci": "gold 6226",
+   "arsitektur": "cascade",
+   "st": 2200,
+   "kelas": 0.716,
+   "arm": false
+  },
+  "Xeon® Gold 6248": {
+   "kunci": "gold 6248",
+   "arsitektur": "cascade",
+   "st": 2100,
+   "kelas": 0.652,
+   "arm": false
+  },
+  "Xeon® Gold 6248R": {
+   "kunci": "gold 6248r",
+   "arsitektur": "cascade",
+   "st": 2300,
+   "kelas": 0.783,
+   "arm": false
+  },
+  "Xeon® Gold 6326": {
+   "kunci": "gold 6326",
+   "arsitektur": "icelake",
+   "st": 2200,
+   "kelas": 0.716,
+   "arm": false
+  },
+  "Xeon® Gold 6330": {
+   "kunci": "gold 6330",
+   "arsitektur": "icelake",
+   "st": 1950,
+   "kelas": 0.563,
+   "arm": false
+  },
+  "Xeon® Gold 6338": {
+   "kunci": "gold 6338",
+   "arsitektur": "icelake",
+   "st": 1950,
+   "kelas": 0.563,
+   "arm": false
+  },
+  "Xeon® Platinum 8352V": {
+   "kunci": "platinum 8352v",
+   "arsitektur": "icelake",
+   "st": 1850,
+   "kelas": 0.506,
+   "arm": false
+  },
+  "Xeon® Platinum 8380": {
+   "kunci": "platinum 8380",
+   "arsitektur": "icelake",
+   "st": 2100,
+   "kelas": 0.652,
+   "arm": false
+  },
+  "Xeon® Platinum 8469C": {
+   "kunci": "platinum 8469c",
+   "arsitektur": "sapphire",
+   "st": 2400,
+   "kelas": 0.852,
+   "arm": false
+  },
+  "Xeon® Platinum 8480+": {
+   "kunci": "platinum 8480+",
+   "arsitektur": "sapphire",
+   "st": 2300,
+   "kelas": 0.783,
+   "arm": false
+  },
+  "Xeon® Platinum 8481C": {
+   "kunci": "platinum 8481c",
+   "arsitektur": "sapphire",
+   "st": 2300,
+   "kelas": 0.783,
+   "arm": false
+  },
+  "Xeon® Platinum 8490H": {
+   "kunci": "platinum 8490h",
+   "arsitektur": "sapphire",
+   "st": 2400,
+   "kelas": 0.852,
+   "arm": false
+  },
+  "Xeon® Platinum 8559C": {
+   "kunci": "platinum 8559c",
+   "arsitektur": "emerald",
+   "st": 2600,
+   "kelas": 1,
+   "arm": false
+  },
+  "Xeon® Silver 4314": {
+   "kunci": "silver 4314",
+   "arsitektur": "icelake",
+   "st": 1900,
+   "kelas": 0.534,
+   "arm": false
+  }
+ },
+ "gpu_tambahan": [
+  {
+   "kartu": "RTX 4090D",
+   "tflops_fp32": 73.5,
+   "kelas": "geforce",
+   "vram": 24
+  },
+  {
+   "kartu": "RTX 5090D",
+   "tflops_fp32": 104.8,
+   "kelas": "geforce",
+   "vram": 32
+  },
+  {
+   "kartu": "RTX 3050",
+   "tflops_fp32": 9.1,
+   "kelas": "geforce",
+   "vram": 8
+  },
+  {
+   "kartu": "RTX 5880 Ada",
+   "tflops_fp32": 69.3,
+   "kelas": "kerja",
+   "vram": 48
+  },
+  {
+   "kartu": "RTX PRO 6000",
+   "tflops_fp32": 125,
+   "kelas": "kerja",
+   "vram": 96
+  },
+  {
+   "kartu": "RTX PRO 5000",
+   "tflops_fp32": 73.7,
+   "kelas": "kerja",
+   "vram": 48
+  },
+  {
+   "kartu": "RTX PRO 4500",
+   "tflops_fp32": 54.9,
+   "kelas": "kerja",
+   "vram": 32
+  },
+  {
+   "kartu": "RTX PRO 4000",
+   "tflops_fp32": 46.9,
+   "kelas": "kerja",
+   "vram": 24
+  },
+  {
+   "kartu": "RTX PRO 2000",
+   "tflops_fp32": 17,
+   "kelas": "kerja",
+   "vram": 16
+  },
+  {
+   "kartu": "RTX 6000D",
+   "tflops_fp32": 90,
+   "kelas": "kerja",
+   "vram": 84
+  },
+  {
+   "kartu": "A10G",
+   "tflops_fp32": 31.2,
+   "kelas": "kerja",
+   "vram": 24
+  },
+  {
+   "kartu": "A30",
+   "tflops_fp32": 10.3,
+   "kelas": "pusat",
+   "vram": 24
+  },
+  {
+   "kartu": "A800",
+   "tflops_fp32": 19.5,
+   "kelas": "pusat",
+   "vram": 80
+  },
+  {
+   "kartu": "H200",
+   "tflops_fp32": 67,
+   "kelas": "pusat",
+   "vram": 141
+  },
+  {
+   "kartu": "B200",
+   "tflops_fp32": 80,
+   "kelas": "pusat",
+   "vram": 180
+  },
+  {
+   "kartu": "Q RTX 8000",
+   "tflops_fp32": 16.3,
+   "kelas": "lama",
+   "vram": 48
+  },
+  {
+   "kartu": "Q RTX 6000",
+   "tflops_fp32": 16.3,
+   "kelas": "lama",
+   "vram": 24
+  },
+  {
+   "kartu": "Q RTX 5000",
+   "tflops_fp32": 11.2,
+   "kelas": "lama",
+   "vram": 16
+  },
+  {
+   "kartu": "Q RTX 4000",
+   "tflops_fp32": 7.1,
+   "kelas": "lama",
+   "vram": 8
+  },
+  {
+   "kartu": "TITAN RTX",
+   "tflops_fp32": 16.3,
+   "kelas": "lama",
+   "vram": 24
+  },
+  {
+   "kartu": "A16",
+   "tflops_fp32": 4.5,
+   "kelas": "lama",
+   "vram": 16
+  },
+  {
+   "kartu": "A2",
+   "tflops_fp32": 4.5,
+   "kelas": "lama",
+   "vram": 16
+  }
+ ],
+ "gpu_ditolak_sengaja": "Pascal/Maxwell/Kepler (GTX 10xx/16xx, Tesla P/K/M, Quadro P, Titan X/Xp/V): tidak ada flash-attn (compute <8.0) dan RT core; laptop/Mobile; superchip ARM (GB10, GB200, GH200, RTX Spark N1X); CMP 170HX (tambang)."
+}

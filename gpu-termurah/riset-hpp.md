@@ -172,3 +172,31 @@ Sumber forum: opendata.blender.org; irendering.net (Cycles low GPU usage); proje
 Baris "semua: `dph_total` = harga" di 6a hanya berlaku kalau kueri `/bundles/` **tanpa** `allocated_storage`. Dengan `allocated_storage: <disk GB>` (seperti YT-Motion), `dph_total` sudah memuat disk itu (dicek live: RTX 5060 Ti `dph_total` 0,1129 = `dph_base` + `storage_cost` x 80 / 730). Jadi: kirim `allocated_storage` lalu pakai `dph_total`, atau hitung sendiri dari `dph_base`. Studio Animasi AI (8g vastai.md) membaca `dph_total` tanpa `allocated_storage`, jadi rumusnya benar untuk caranya.
 
 Rumus 6a-6b sudah dipasang di YT-Motion `server/vastai.mjs` (cabang `vast-hpp`): `kelasCpu`, `skorBlender`, `bwGpu`, `unduhNyataMbps`, `ENV_JALUR` (WebGL `NVIDIA_DRIVER_CAPABILITIES=all`).
+
+### 6g. Racikan spek sendiri (YT-Motion, 8 Des 2026)
+
+Data spek CPU/GPU diracik sendiri, tidak hanya memakai katalog Studio: [katalog/racikan_ytmotion_2026-12-08.json](katalog/racikan_ytmotion_2026-12-08.json). Ini tambahan; `spek_cpu.json`/`spek_gpu.json` tetap berlaku untuk yang memakainya.
+
+- **Kelas CPU dari skor satu inti (st), bukan regex keluarga.** kelas = (st / 2600)^2 bila st <= 2600 (EPYC 7443P = 1). Di atasnya naik lurus st/2600, dibatasi 1,25. Paling rendah 0,35. Kuadrat cocok dengan data nyata: Zen2 (st ±2.000) diukur x0,50-0,55, dan rumus memberi 0,56-0,62. Batas 1,25 sengaja hati-hati karena belum ada ukuran nyata host yang lebih cepat dari 7443P.
+- **Regex keluarga lama salah kelas.**
+  - Xeon gen4/5 (Platinum 8480+/8558/8580, Gold 6530) dianggap lama, padahal kelasnya 0,78-1,16.
+  - EPYC 7402P dan 7551P dianggap rata-rata, padahal kelasnya 0,62 dan 0,35.
+  - Threadripper PRO 3955WX, Zen2 tetapi clock 4,3 GHz, kelasnya ±1,04.
+  - Threadripper 9960X dan Xeon 6776P tidak dikenal.
+- **CPU ARM (Cortex-A725 di DGX Spark GB10, Neoverse-V2 di GH200) wajib ditolak** bila image dan program x86-64. Cek `cpu_arch` dan nama CPU.
+- **GPU di katalog Vast yang dulu gugur "tidak dikenal", padahal bisa murah:**
+  - RTX 4090D, 5090D (termasuk V2), 5880 Ada.
+  - RTX PRO 2000/4500/5000/6000 (WS/S/Max-Q), RTX 6000D.
+  - A10G.
+  - A30: Ampere 8.0, 24 GB, 933 GB/s. Cocok untuk suara VoxCPM2 yang dibatasi bandwidth.
+- **Cek live 8 Des malam setelah racikan:**
+  - Blender: RTX 4060 Ti $0,142/jam 8 vCPU, ±Rp801/video (batch 10).
+  - Suara: ±Rp43/klip (batch 48).
+  - WebGL: RTX 4060 Ti, ±Rp68/video.
+- **Sisa 47 nama GPU sengaja ditolak:**
+  - Pascal/Maxwell/Kepler: tidak ada flash-attn (compute < 8.0) dan tidak ada RT core.
+  - Laptop dan Mobile.
+  - Superchip ARM.
+  - CMP 170HX (kartu tambang).
+
+Implementasi: YT-Motion `server/spekcpu.mjs` dan `server/gpujalur.mjs` (cabang `racik-suara-hpp`).
