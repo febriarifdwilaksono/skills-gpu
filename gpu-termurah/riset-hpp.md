@@ -166,3 +166,9 @@ Selisih antar 20 host teratas kecil (Rp57-74). Risiko terbesar bukan harga tapi 
 - Katalog Vast berubah per jam; host Rp739 hanya satu. Pilih per hari dengan rumus 6b, bukan nama GPU.
 
 Sumber forum: opendata.blender.org; irendering.net (Cycles low GPU usage); projects.blender.org issue #92601; huggingface.co/openbmb/VoxCPM2; developer.chrome.com/blog/supercharge-web-ai-testing; chromium docs gpu/swiftshader; docs.nvidia.com container-toolkit docker-specialized; trustpilot.com/review/vast.ai; gpunex.com/blog/vast-ai-review-2026.
+
+### 6f. Koreksi 8 Des 2026 (YT-Motion): harga disk
+
+Baris "semua: `dph_total` = harga" di 6a hanya berlaku kalau kueri `/bundles/` **tanpa** `allocated_storage`. Dengan `allocated_storage: <disk GB>` (seperti YT-Motion), `dph_total` sudah memuat disk itu (dicek live: RTX 5060 Ti `dph_total` 0,1129 = `dph_base` + `storage_cost` x 80 / 730). Jadi: kirim `allocated_storage` lalu pakai `dph_total`, atau hitung sendiri dari `dph_base`. Studio Animasi AI (8g vastai.md) membaca `dph_total` tanpa `allocated_storage`, jadi rumusnya benar untuk caranya.
+
+Rumus 6a-6b sudah dipasang di YT-Motion `server/vastai.mjs` (cabang `vast-hpp`): `kelasCpu`, `skorBlender`, `bwGpu`, `unduhNyataMbps`, `ENV_JALUR` (WebGL `NVIDIA_DRIVER_CAPABILITIES=all`).
