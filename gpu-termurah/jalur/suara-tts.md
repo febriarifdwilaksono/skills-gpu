@@ -17,6 +17,28 @@ Membuat suara narasi (TTS) di GPU sewaan. Dipakai: YT-Motion "suara RunPod".
 
 Saringan umum ada di `SKILL.md` bagian 3.
 
+## Ketentuan akhir (YT-Motion, 9 Des 2026, sore)
+
+Ketentuan ini menggantikan patokan di bawahnya.
+
+- **Batas keras:** biaya di bawah Rp20 per 1 menit suara (kurs 18.400), dihitung per video dari panjang narasinya.
+- **Otomatis:** tidak ada mesin yang memenuhi berarti aplikasi menunggu dan mencoba lagi tiap 15 menit. Setelah 24 jam, pemilik dikabari lewat peringatan dashboard.
+- **Saringan wajib:**
+  - Vast.ai saja, on-demand (tanpa sewa tawar), mesin terverifikasi, keandalan ≥99%.
+  - Unduh ≥800 Mb/s dan unggah ≥800 Mb/s, tarif unduhan ≤$0,1/TB.
+  - VRAM ≥12 GB (12 GB dihitung kerja +30%), GPU Ampere ke atas, CPU ≥6 inti, di luar CN.
+- **Batch:** 500 video per batch, umur mesin minimal 8 jam.
+- **Transfer:** semua alat, bahan, dan hasil wajib lewat Google Drive (folder `suara/` per batch); tidak ada scp langsung PC ke mesin.
+  - Tiap video yang selesai langsung diunggah ke Drive, jadi hasil tidak hilang kalau mesin rusak.
+  - Berkas di Drive dihapus setelah diambil.
+- **Riset 9 Des sore** (filter di atas tanpa syarat unggah, batch 500, per menit suara):
+
+  | GPU | Harga | Per menit | Lolos unggah 800? |
+  |---|---|---|---|
+  | RTX 3090, Taiwan | $0,220/jam | Rp16,2 | tidak (unggah 139 Mb/s) |
+  | RTX 5060 Ti, Taiwan | $0,116/jam | Rp18,0 | tidak |
+  | RTX 3090, Irlandia | $0,252/jam | Rp18,1 | ya |
+
 ## Patokan wajib (YT-Motion, 9 Des 2026)
 
 Keputusan pemilik: render suara wajib memakai spesifikasi ini dan tidak boleh lebih mahal. GPU lain boleh dipakai hanya kalau perkiraan biaya per suaranya lebih rendah dari patokan.
