@@ -2,13 +2,15 @@
 
 Berkas ini ditulis otomatis oleh aplikasi YT-Motion (`server/gpuskill.mjs`) dari catatan tiap mesin GPU yang dihapus. Jangan diedit tangan: perubahan akan tertimpa saat aplikasi memperbarui. Pelajaran tulisan agen masuk ke `../pelajaran.md`; agen atau aplikasi lain menulis berkasnya sendiri di folder ini.
 
-Diperbarui: 2026-12-09 03:30 UTC. Catatan: 3 mesin, biaya $0.0973 (Rp1.790), terbuang $0.0973 (Rp1.790, 100%).
+Diperbarui: 2026-12-09 03:56 UTC. Catatan: 4 mesin, biaya $0.1317 (Rp2.423), terbuang $0.1317 (Rp2.423, 100%).
 
 ## Larangan (otomatis)
 
 GPU yang gagal 2 kali atau lebih di jalur dan penyedia yang sama tanpa pernah menghasilkan video. Jangan disewa untuk jalur itu sampai ada bukti baru (uji kecil yang lolos).
 
-Belum ada.
+| Jalur | Penyedia | GPU | Gagal | Terbuang | Alasan | Terakhir |
+|---|---|---|---|---|---|---|
+| suara-tts | vastai | RTX 3080 (Vast.ai) VAST | 2 | $0.0695 (Rp1.279) | tidak memberi SSH dalam N menit | 2026-12-09 |
 
 ## Kesalahan (biaya terbuang)
 
@@ -16,7 +18,7 @@ Urut dari biaya terbuang terbesar. Pencegahan = saran otomatis; aturan rinci ada
 
 | Jalur | Penyedia | Kejadian | Berapa kali | Terbuang | GPU | Pertama | Terakhir | Pencegahan |
 |---|---|---|---|---|---|---|---|---|
-| suara-tts | vastai | tidak memberi SSH dalam N menit | 3 | $0.0973 (Rp1.790) | RTX 3060 (Vast.ai) VAST, RTX 3080 (Vast.ai) VAST, RTX 3080 Ti (Vast.ai) VAST | 2026-12-09 | 2026-12-09 | Host lambat memberi SSH: dibayar tanpa hasil. Utamakan host andal (keandalan tinggi) dan internet cepat; mesin yang gagal SSH tidak dipilih lagi di batch itu. |
+| suara-tts | vastai | tidak memberi SSH dalam N menit | 4 | $0.1317 (Rp2.423) | RTX 3060 (Vast.ai) VAST, RTX 3080 (Vast.ai) VAST, RTX 3080 Ti (Vast.ai) VAST | 2026-12-09 | 2026-12-09 | Host lambat memberi SSH: dibayar tanpa hasil. Utamakan host andal (keandalan tinggi) dan internet cepat; mesin yang gagal SSH tidak dipilih lagi di batch itu. |
 
 ## Biaya per video nyata
 
@@ -24,7 +26,7 @@ Dari mesin yang benar-benar dipakai (termasuk yang terbuang). Pakai untuk mengga
 
 | Jalur | Penyedia | Mesin | Video jadi | Biaya | Per video |
 |---|---|---|---|---|---|
-| suara-tts | vastai | 3 | 0 | $0.0973 | - |
+| suara-tts | vastai | 4 | 0 | $0.1317 | - |
 
 ## Riset HPP terakhir (katalog Vast.ai, host terverifikasi)
 
