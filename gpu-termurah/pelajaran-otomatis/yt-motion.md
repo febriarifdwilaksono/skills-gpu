@@ -2,7 +2,7 @@
 
 Berkas ini ditulis otomatis oleh aplikasi YT-Motion (`server/gpuskill.mjs`) dari catatan tiap mesin GPU yang dihapus. Jangan diedit tangan: perubahan akan tertimpa saat aplikasi memperbarui. Pelajaran tulisan agen masuk ke `../pelajaran.md`; agen atau aplikasi lain menulis berkasnya sendiri di folder ini.
 
-Diperbarui: 2026-12-09 02:38 UTC. Catatan: 0 mesin, biaya $0.0000 (Rp0), terbuang $0.0000 (Rp0, 0%).
+Diperbarui: 2026-12-09 03:00 UTC. Catatan: 1 mesin, biaya $0.0181 (Rp333), terbuang $0.0181 (Rp333, 100%).
 
 ## Larangan (otomatis)
 
@@ -14,13 +14,17 @@ Belum ada.
 
 Urut dari biaya terbuang terbesar. Pencegahan = saran otomatis; aturan rinci ada di `../pelajaran.md`.
 
-Belum ada.
+| Jalur | Penyedia | Kejadian | Berapa kali | Terbuang | GPU | Pertama | Terakhir | Pencegahan |
+|---|---|---|---|---|---|---|---|---|
+| suara-tts | vastai | tidak memberi SSH dalam N menit | 1 | $0.0181 (Rp333) | RTX 3060 (Vast.ai) VAST | 2026-12-09 | 2026-12-09 | Host lambat memberi SSH: dibayar tanpa hasil. Utamakan host andal (keandalan tinggi) dan internet cepat; mesin yang gagal SSH tidak dipilih lagi di batch itu. |
 
 ## Biaya per video nyata
 
 Dari mesin yang benar-benar dipakai (termasuk yang terbuang). Pakai untuk mengganti angka perkiraan.
 
-Belum ada.
+| Jalur | Penyedia | Mesin | Video jadi | Biaya | Per video |
+|---|---|---|---|---|---|
+| suara-tts | vastai | 1 | 0 | $0.0181 | - |
 
 ## Riset HPP terakhir (katalog Vast.ai, host terverifikasi)
 
