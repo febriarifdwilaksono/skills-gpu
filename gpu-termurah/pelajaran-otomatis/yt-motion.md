@@ -2,7 +2,7 @@
 
 Berkas ini ditulis otomatis oleh aplikasi YT-Motion (`server/gpuskill.mjs`) dari catatan tiap mesin GPU yang dihapus. Jangan diedit tangan: perubahan akan tertimpa saat aplikasi memperbarui. Pelajaran tulisan agen masuk ke `../pelajaran.md`; agen atau aplikasi lain menulis berkasnya sendiri di folder ini.
 
-Diperbarui: 2026-12-09 10:03 UTC. Catatan: 6 mesin, biaya $0.1878 (Rp3.456), terbuang $0.1878 (Rp3.456, 100%).
+Diperbarui: 2026-12-09 13:57 UTC. Catatan: 7 mesin, biaya $0.4194 (Rp7.717), terbuang $0.1878 (Rp3.456, 45%).
 
 ## Larangan (otomatis)
 
@@ -12,7 +12,6 @@ GPU yang gagal 2 kali atau lebih di jalur dan penyedia yang sama tanpa pernah me
 |---|---|---|---|---|---|---|
 | suara-tts | vastai | RTX 3080 Ti (Vast.ai) VAST | 2 | $0.0825 (Rp1.518) | tidak memberi SSH dalam N menit | 2026-12-09 |
 | suara-tts | vastai | RTX 3080 (Vast.ai) VAST | 2 | $0.0695 (Rp1.279) | tidak memberi SSH dalam N menit | 2026-12-09 |
-| suara-tts | vastai | RTX 3060 (Vast.ai) VAST | 2 | $0.0358 (Rp659) | tidak memberi SSH dalam N menit | 2026-12-09 |
 
 ## Kesalahan (biaya terbuang)
 
@@ -28,7 +27,7 @@ Dari mesin yang benar-benar dipakai (termasuk yang terbuang). Pakai untuk mengga
 
 | Jalur | Penyedia | Mesin | Video jadi | Biaya | Per video |
 |---|---|---|---|---|---|
-| suara-tts | vastai | 6 | 0 | $0.1878 | - |
+| suara-tts | vastai | 7 | 440 | $0.4194 | $0.0010 (Rp18) |
 
 ## Riset HPP terakhir (katalog Vast.ai, host terverifikasi)
 
