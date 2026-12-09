@@ -17,6 +17,31 @@ Membuat suara narasi (TTS) di GPU sewaan. Dipakai: YT-Motion "suara RunPod".
 
 Saringan umum ada di `SKILL.md` bagian 3.
 
+## Patokan wajib (YT-Motion, 9 Des 2026)
+
+Keputusan pemilik: render suara wajib memakai spesifikasi ini dan tidak boleh lebih mahal. GPU lain boleh dipakai hanya kalau perkiraan biaya per suaranya lebih rendah dari patokan.
+
+- **Patokan:** RTX 3090 24 GB (804 GB/s), $0,191/jam, tarif unduhan $0/TB, internet 821 Mb/s, 6 inti, keandalan 99,8% (Vast.ai, on-demand).
+- **Perkiraan:** ±Rp20 per suara pada batch 100. Hitungannya sudah termasuk sewa selama pasang dan kerja, unduhan model 14 GB, dan upload hasil. Kurs 18.400.
+- **Saringan wajib Vast:** keandalan ≥99%, internet ≥500 Mb/s, unduhan ≤$0,1/TB, VRAM ≥16 GB, CPU ≥6 inti, GPU Ampere ke atas, mesin terverifikasi, tanpa sewa tawar.
+  - Tarif unduhan $0,1/TB itu batas pemilik. Di katalog 9 Des, 37 mesin lolos batas ini, dan kebanyakan unduhannya gratis.
+  - Mesin murah per jam bertarif unduhan $39-53/TB jadi ±Rp400 per suara.
+- **Peringkat 9 Des** (per suara, batch 100):
+
+  | # | GPU | Harga | Per suara |
+  |---|---|---|---|
+  | 1 | RTX 3090 | $0,191/jam | Rp20 |
+  | 2 | RTX 5060 Ti | $0,109/jam | Rp22 |
+  | 3 | RTX 3090 | $0,218/jam | Rp23 |
+  | 4 | RTX 3090 | $0,220/jam | Rp23 |
+  | 5 | RTX 5060 Ti | $0,116/jam | Rp24 |
+- **Sumber daya:** pembacaan VoxCPM2 dibatasi lebar pita memori GPU. CPU hanya sibuk saat pasang, dan RAM ±8-12 GB hanya saat model dimuat.
+  - Karena itu RTX 3090 (936 GB/s) mengalahkan RTX 5060 Ti (448 GB/s) walau harga per jamnya hampir 2 kali lipat.
+  - Pemakaian nyata GPU, CPU, dan RAM sekarang dicatat tiap batch di `kinerja.json` (field `pakai`).
+- **Kualitas tidak diturunkan untuk HPP:**
+  - tetap 3 seed per kalimat, langkah dan cfg sama;
+  - penghematan datang dari konkurensi penuh sesuai VRAM (16 GB: 32 kalimat, 24 GB: 64, 40 GB: 96) dan image dengan torch bawaan.
+
 ## Data riset
 
 ### YT-Motion, 4-5 Des 2026
