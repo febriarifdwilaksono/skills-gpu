@@ -2,7 +2,7 @@
 
 Berkas ini ditulis otomatis oleh aplikasi YT-Motion (`server/gpuskill.mjs`) dari catatan tiap mesin GPU yang dihapus. Jangan diedit tangan: perubahan akan tertimpa saat aplikasi memperbarui. Pelajaran tulisan agen masuk ke `../pelajaran.md`; agen atau aplikasi lain menulis berkasnya sendiri di folder ini.
 
-Diperbarui: 2026-12-10 15:22 UTC. Catatan: 16 mesin, biaya $0.5148 (Rp9.472), terbuang $0.2832 (Rp5.211, 55%).
+Diperbarui: 2026-12-10 15:29 UTC. Catatan: 19 mesin, biaya $0.5180 (Rp9.531), terbuang $0.2864 (Rp5.270, 55%).
 
 ## Larangan (otomatis)
 
@@ -12,8 +12,8 @@ GPU yang gagal 2 kali atau lebih di jalur dan penyedia yang sama tanpa pernah me
 |---|---|---|---|---|---|---|
 | suara-tts | vastai | RTX 3080 Ti (Vast.ai) VAST | 2 | $0.0825 (Rp1.518) | tidak memberi SSH dalam N menit | 2026-12-09 |
 | suara-tts | vastai | RTX 3080 (Vast.ai) VAST | 2 | $0.0695 (Rp1.279) | tidak memberi SSH dalam N menit | 2026-12-09 |
-| blender-cycles | vastai | RTX A4000 (Vast.ai) | 4 | $0.0477 (Rp878) | pasang Blender gagal/lama; tidak memberi SSH / driver tua; host terlalu lambat; host sudah diketahui lambat | 2026-12-10 |
-| blender-cycles | vastai | RTX 5060 Ti (Vast.ai) | 3 | $0.0371 (Rp683) | host terlalu lambat; pasang Blender gagal/lama; host sudah diketahui lambat | 2026-12-10 |
+| blender-cycles | vastai | RTX A4000 (Vast.ai) | 6 | $0.0501 (Rp922) | pasang Blender gagal/lama; tidak memberi SSH / driver tua; host terlalu lambat; host sudah diketahui lambat; CPU tidak masuk database | 2026-12-10 |
+| blender-cycles | vastai | RTX 5060 Ti (Vast.ai) | 4 | $0.0379 (Rp697) | host terlalu lambat; pasang Blender gagal/lama; host sudah diketahui lambat | 2026-12-10 |
 | blender-cycles | vastai | RTX 4060 Ti (Vast.ai) | 2 | $0.0106 (Rp195) | host terlalu lambat; host sudah diketahui lambat | 2026-12-10 |
 
 ## Kesalahan (biaya terbuang)
@@ -25,8 +25,9 @@ Urut dari biaya terbuang terbesar. Pencegahan = saran otomatis; aturan rinci ada
 | suara-tts | vastai | tidak memberi SSH dalam N menit | 6 | $0.1878 (Rp3.456) | RTX 3060 (Vast.ai) VAST, RTX 3080 (Vast.ai) VAST, RTX 3080 Ti (Vast.ai) VAST | 2026-12-09 | 2026-12-09 | Host lambat memberi SSH: dibayar tanpa hasil. Utamakan host andal (keandalan tinggi) dan internet cepat; mesin yang gagal SSH tidak dipilih lagi di batch itu. |
 | blender-cycles | vastai | pasang Blender gagal/lama | 2 | $0.0560 (Rp1.030) | RTX A4000 (Vast.ai), RTX 5060 Ti (Vast.ai) | 2026-12-10 | 2026-12-10 | Pasang gagal/lama: periksa internet host dan versi CUDA/driver sebelum memasang; host berinternet pelan menaikkan biaya pasang. |
 | blender-cycles | vastai | host terlalu lambat | 3 | $0.0340 (Rp626) | RTX 5060 Ti (Vast.ai), RTX A4000 (Vast.ai), RTX 4060 Ti (Vast.ai) | 2026-12-10 | 2026-12-10 | Host terlalu lambat: tambahkan CPU/GPU-nya ke data riset jalur supaya dilewati sejak pencarian. |
-| blender-cycles | vastai | host sudah diketahui lambat | 3 | $0.0034 (Rp63) | RTX 5060 Ti (Vast.ai), RTX A4000 (Vast.ai), RTX 4060 Ti (Vast.ai) | 2026-12-10 | 2026-12-10 | Host terlalu lambat: tambahkan CPU/GPU-nya ke data riset jalur supaya dilewati sejak pencarian. |
+| blender-cycles | vastai | host sudah diketahui lambat | 5 | $0.0052 (Rp96) | RTX 5060 Ti (Vast.ai), RTX A4000 (Vast.ai), RTX 4060 Ti (Vast.ai) | 2026-12-10 | 2026-12-10 | Host terlalu lambat: tambahkan CPU/GPU-nya ke data riset jalur supaya dilewati sejak pencarian. |
 | blender-cycles | vastai | tidak memberi SSH / driver tua | 1 | $0.0020 (Rp37) | RTX A4000 (Vast.ai) | 2026-12-10 | 2026-12-10 | Host lambat memberi SSH: dibayar tanpa hasil. Utamakan host andal (keandalan tinggi) dan internet cepat; mesin yang gagal SSH tidak dipilih lagi di batch itu. |
+| blender-cycles | vastai | CPU tidak masuk database | 1 | $0.0014 (Rp26) | RTX A4000 (Vast.ai) | 2026-12-10 | 2026-12-10 | Host CPU lemah ditolak setelah dibayar: perketat filter CPU/inti di pencarian supaya tidak sempat disewa. |
 
 ## Biaya per video nyata
 
@@ -35,7 +36,7 @@ Dari mesin yang benar-benar dipakai (termasuk yang terbuang). Pakai untuk mengga
 | Jalur | Penyedia | Mesin | Video jadi | Biaya | Per video |
 |---|---|---|---|---|---|
 | suara-tts | vastai | 7 | 440 | $0.4194 | $0.0010 (Rp18) |
-| blender-cycles | vastai | 9 | 0 | $0.0954 | - |
+| blender-cycles | vastai | 12 | 0 | $0.0986 | - |
 
 ## Riset HPP terakhir (katalog Vast.ai, host terverifikasi)
 
