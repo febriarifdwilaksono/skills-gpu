@@ -2,7 +2,7 @@
 
 Berkas ini ditulis otomatis oleh aplikasi YT-Motion (`server/gpuskill.mjs`) dari catatan tiap mesin GPU yang dihapus. Jangan diedit tangan: perubahan akan tertimpa saat aplikasi memperbarui. Pelajaran tulisan agen masuk ke `../pelajaran.md`; agen atau aplikasi lain menulis berkasnya sendiri di folder ini.
 
-Diperbarui: 2026-12-09 15:47 UTC. Catatan: 7 mesin, biaya $0.4194 (Rp7.717), terbuang $0.1878 (Rp3.456, 45%).
+Diperbarui: 2026-12-10 14:10 UTC. Catatan: 8 mesin, biaya $0.4312 (Rp7.934), terbuang $0.1996 (Rp3.673, 46%).
 
 ## Larangan (otomatis)
 
@@ -20,6 +20,7 @@ Urut dari biaya terbuang terbesar. Pencegahan = saran otomatis; aturan rinci ada
 | Jalur | Penyedia | Kejadian | Berapa kali | Terbuang | GPU | Pertama | Terakhir | Pencegahan |
 |---|---|---|---|---|---|---|---|---|
 | suara-tts | vastai | tidak memberi SSH dalam N menit | 6 | $0.1878 (Rp3.456) | RTX 3060 (Vast.ai) VAST, RTX 3080 (Vast.ai) VAST, RTX 3080 Ti (Vast.ai) VAST | 2026-12-09 | 2026-12-09 | Host lambat memberi SSH: dibayar tanpa hasil. Utamakan host andal (keandalan tinggi) dan internet cepat; mesin yang gagal SSH tidak dipilih lagi di batch itu. |
+| blender-cycles | vastai | host terlalu lambat | 1 | $0.0118 (Rp217) | RTX 5060 Ti (Vast.ai) | 2026-12-10 | 2026-12-10 | Host terlalu lambat: tambahkan CPU/GPU-nya ke data riset jalur supaya dilewati sejak pencarian. |
 
 ## Biaya per video nyata
 
@@ -28,6 +29,7 @@ Dari mesin yang benar-benar dipakai (termasuk yang terbuang). Pakai untuk mengga
 | Jalur | Penyedia | Mesin | Video jadi | Biaya | Per video |
 |---|---|---|---|---|---|
 | suara-tts | vastai | 7 | 440 | $0.4194 | $0.0010 (Rp18) |
+| blender-cycles | vastai | 1 | 0 | $0.0118 | - |
 
 ## Riset HPP terakhir (katalog Vast.ai, host terverifikasi)
 
