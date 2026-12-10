@@ -2,7 +2,7 @@
 
 Berkas ini ditulis otomatis oleh aplikasi YT-Motion (`server/gpuskill.mjs`) dari catatan tiap mesin GPU yang dihapus. Jangan diedit tangan: perubahan akan tertimpa saat aplikasi memperbarui. Pelajaran tulisan agen masuk ke `../pelajaran.md`; agen atau aplikasi lain menulis berkasnya sendiri di folder ini.
 
-Diperbarui: 2026-12-10 15:53 UTC. Catatan: 20 mesin, biaya $0.5194 (Rp9.557), terbuang $0.2878 (Rp5.296, 55%).
+Diperbarui: 2026-12-10 18:26 UTC. Catatan: 21 mesin, biaya $0.7562 (Rp13.914), terbuang $0.2878 (Rp5.296, 38%).
 
 ## Larangan (otomatis)
 
@@ -13,7 +13,6 @@ GPU yang gagal 2 kali atau lebih di jalur dan penyedia yang sama tanpa pernah me
 | suara-tts | vastai | RTX 3080 Ti (Vast.ai) VAST | 2 | $0.0825 (Rp1.518) | tidak memberi SSH dalam N menit | 2026-12-09 |
 | suara-tts | vastai | RTX 3080 (Vast.ai) VAST | 2 | $0.0695 (Rp1.279) | tidak memberi SSH dalam N menit | 2026-12-09 |
 | blender-cycles | vastai | RTX A4000 (Vast.ai) | 6 | $0.0501 (Rp922) | pasang Blender gagal/lama; tidak memberi SSH / driver tua; host terlalu lambat; host sudah diketahui lambat; CPU tidak masuk database | 2026-12-10 |
-| blender-cycles | vastai | RTX 5060 Ti (Vast.ai) | 4 | $0.0379 (Rp697) | host terlalu lambat; pasang Blender gagal/lama; host sudah diketahui lambat | 2026-12-10 |
 | blender-cycles | vastai | RTX 4060 Ti (Vast.ai) | 3 | $0.0120 (Rp221) | host terlalu lambat; host sudah diketahui lambat | 2026-12-10 |
 
 ## Kesalahan (biaya terbuang)
@@ -36,7 +35,7 @@ Dari mesin yang benar-benar dipakai (termasuk yang terbuang). Pakai untuk mengga
 | Jalur | Penyedia | Mesin | Video jadi | Biaya | Per video |
 |---|---|---|---|---|---|
 | suara-tts | vastai | 7 | 440 | $0.4194 | $0.0010 (Rp18) |
-| blender-cycles | vastai | 13 | 0 | $0.1000 | - |
+| blender-cycles | vastai | 14 | 0 | $0.3368 | - |
 
 ## Riset HPP terakhir (katalog Vast.ai, host terverifikasi)
 
