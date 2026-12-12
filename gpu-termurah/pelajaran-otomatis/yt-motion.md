@@ -2,7 +2,7 @@
 
 Berkas ini ditulis otomatis oleh aplikasi YT-Motion (`server/gpuskill.mjs`) dari catatan tiap mesin GPU yang dihapus. Jangan diedit tangan: perubahan akan tertimpa saat aplikasi memperbarui. Pelajaran tulisan agen masuk ke `../pelajaran.md`; agen atau aplikasi lain menulis berkasnya sendiri di folder ini.
 
-Diperbarui: 2026-12-11 20:37 UTC. Catatan: 21 mesin, biaya $0.7562 (Rp13.914), terbuang $0.2878 (Rp5.296, 38%).
+Diperbarui: 2026-12-12 07:51 UTC. Catatan: 21 mesin, biaya $0.7562 (Rp13.914), terbuang $0.2878 (Rp5.296, 38%).
 
 ## Larangan (otomatis)
 
@@ -39,7 +39,7 @@ Dari mesin yang benar-benar dipakai (termasuk yang terbuang). Pakai untuk mengga
 
 ## Riset HPP terakhir (katalog Vast.ai, host terverifikasi)
 
-Dihitung 2026-12-11. Harga satuan = per video jadi (suara: per klip) pada isi batch saran; batch = produksi per hari x lama tunggu maksimal.
+Dihitung 2026-12-12. Harga satuan = per video jadi (suara: per klip) pada isi batch saran; batch = produksi per hari x lama tunggu maksimal.
 
 ### suara-tts
 
@@ -48,17 +48,17 @@ Tidak ada VGA yang lolos saat dihitung.
 ### blender-cycles
 
 - Kebutuhan: CPU host paling menentukan: Zen3/Zen4 (Ryzen 5000+, EPYC 7xx3/9xx4), Intel gen 12-14 atau Core Ultra, 10 vCPU ke atas. Zen2 dan Xeon E5/Gold lama ±45% lebih lambat; VGA 16 GB termurah cukup (RTX 4060 Ti / 5060 Ti): GPU lebih kencang tidak mempercepat karena CPU yang membatasi; VRAM 16 GB (6 proses Blender sekaligus); Driver NVIDIA 580 ke atas, CUDA 13; Disk 28-48 GB (disk ditagih di atas tawaran), unduhan ±3 GB per batch; Kerja per video ±14 menit (1.950 bingkai, 137 bingkai/menit): harga per jam dan CPU paling menentukan, waktu pasang kecil.
-- VGA terbaik: RTX 4070 SUPER 12 GB, $0.0992/jam, tarif unduhan $0.0039/GB, internet 393 Mb/s; kerja 11.39 menit per video, pasang 8 menit.
-- Saran isi batch: 6 (produksi 3/hari, tunggu maks 2 hari). Harga satuan $0.0241 (Rp444) = pasang $0.0022 + kerja $0.0188 + unduhan $0.0019; porsi pasang+unduhan 17%. Batas bawah batch sangat besar Rp370.
+- VGA terbaik: RTX 4080 16 GB, $0.1156/jam, tarif unduhan $0.0026/GB, internet 837 Mb/s; kerja 11.39 menit per video, pasang 7 menit.
+- Saran isi batch: 6 (produksi 3/hari, tunggu maks 2 hari). Harga satuan $0.0266 (Rp490) = pasang $0.0022 + kerja $0.0219 + unduhan $0.0013; porsi pasang+unduhan 13%. Batas bawah batch sangat besar Rp427.
 
 | VGA | $/jam | batch 1 | batch 5 | batch 6 | batch 10 | batch 20 | batch 30 | batch 50 | batch 75 | batch 100 | batch 150 | batch 200 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| RTX 4070 SUPER 12 GB | 0.0992 | Rp827 | Rp459 | Rp444 | Rp413 | Rp390 | Rp383 | Rp376 | Rp374 | Rp372 | Rp370 | Rp370 |
-| RTX A4000 15 GB | 0.1032 | Rp992 | Rp656 | Rp642 | Rp614 | Rp593 | Rp586 | Rp581 | Rp578 | Rp576 | Rp575 | Rp574 |
-| RTX 4060 Ti 16 GB | 0.1289 | Rp1.051 | Rp669 | Rp653 | Rp622 | Rp598 | Rp590 | Rp583 | Rp580 | Rp579 | Rp577 | Rp576 |
-| RTX 5060 Ti 16 GB | 0.1659 | Rp1.135 | Rp770 | Rp755 | Rp724 | Rp702 | Rp694 | Rp688 | Rp685 | Rp683 | Rp682 | Rp681 |
-| RTX 5070 Ti 16 GB | 0.1881 | Rp1.152 | Rp781 | Rp765 | Rp734 | Rp711 | Rp703 | Rp697 | Rp694 | Rp693 | Rp691 | Rp690 |
-| RTX 3090 24 GB | 0.1863 | Rp1.415 | Rp832 | Rp808 | Rp759 | Rp723 | Rp710 | Rp701 | Rp696 | Rp693 | Rp691 | Rp690 |
+| RTX 4080 16 GB | 0.1156 | Rp815 | Rp503 | Rp490 | Rp464 | Rp445 | Rp438 | Rp433 | Rp430 | Rp429 | Rp428 | Rp427 |
+| RTX 5070 Ti 16 GB | 0.1502 | Rp990 | Rp638 | Rp624 | Rp594 | Rp572 | Rp565 | Rp559 | Rp556 | Rp555 | Rp553 | Rp552 |
+| RTX 5060 Ti 16 GB | 0.1378 | Rp1.144 | Rp683 | Rp664 | Rp626 | Rp597 | Rp587 | Rp580 | Rp576 | Rp574 | Rp572 | Rp571 |
+| RTX 5070 12 GB | 0.1586 | Rp1.059 | Rp677 | Rp661 | Rp630 | Rp606 | Rp598 | Rp592 | Rp588 | Rp587 | Rp585 | Rp584 |
+| RTX A4000 16 GB | 0.1245 | Rp1.075 | Rp749 | Rp735 | Rp708 | Rp688 | Rp681 | Rp676 | Rp673 | Rp671 | Rp670 | Rp669 |
+| RTX 3090 24 GB | 0.1997 | Rp1.595 | Rp909 | Rp880 | Rp823 | Rp780 | Rp765 | Rp754 | Rp748 | Rp746 | Rp743 | Rp741 |
 
 ### webgl-chrome
 
@@ -69,9 +69,9 @@ Tidak ada VGA yang lolos saat dihitung.
 | VGA | $/jam | batch 1 | batch 5 | batch 9 | batch 10 | batch 20 | batch 30 | batch 50 | batch 75 | batch 100 | batch 150 | batch 200 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | RTX 3060 12 GB | 0.0723 | Rp220 | Rp63 | Rp45 | Rp43 | Rp33 | Rp30 | Rp27 | Rp26 | Rp25 | Rp25 | Rp24 |
+| RTX 4060 Ti 16 GB | 0.0803 | Rp237 | Rp70 | Rp52 | Rp49 | Rp39 | Rp35 | Rp33 | Rp31 | Rp30 | Rp30 | Rp29 |
+| TITAN RTX 24 GB | 0.1226 | Rp308 | Rp93 | Rp70 | Rp66 | Rp53 | Rp49 | Rp45 | Rp43 | Rp42 | Rp41 | Rp41 |
+| V100 32 GB | 0.1256 | Rp314 | Rp97 | Rp73 | Rp70 | Rp56 | Rp52 | Rp48 | Rp47 | Rp46 | Rp45 | Rp44 |
+| RTX 3090 24 GB | 0.1377 | Rp286 | Rp90 | Rp68 | Rp66 | Rp53 | Rp49 | Rp46 | Rp44 | Rp43 | Rp43 | Rp42 |
 | RTX 4090 24 GB | 0.1643 | Rp390 | Rp118 | Rp88 | Rp84 | Rp67 | Rp61 | Rp57 | Rp55 | Rp54 | Rp52 | Rp52 |
-| RTX 3060 Ti 8 GB | 0.1444 | Rp339 | Rp107 | Rp81 | Rp78 | Rp63 | Rp59 | Rp55 | Rp53 | Rp52 | Rp51 | Rp50 |
-| RTX 3090 24 GB | 0.1656 | Rp383 | Rp121 | Rp92 | Rp89 | Rp72 | Rp67 | Rp62 | Rp60 | Rp59 | Rp58 | Rp57 |
-| RTX 4060 Ti 16 GB | 0.1123 | Rp638 | Rp165 | Rp112 | Rp106 | Rp76 | Rp66 | Rp59 | Rp55 | Rp53 | Rp51 | Rp50 |
-| RTX 3070 8 GB | 0.1656 | Rp499 | Rp147 | Rp108 | Rp103 | Rp81 | Rp73 | Rp68 | Rp65 | Rp63 | Rp62 | Rp61 |
 
